@@ -2,37 +2,44 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2027 元旦宜蘭親子遊 (1/1 - 1/2)</title>
-  <!-- 載入 Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入溫潤易讀的中文字體 Noto Sans TC 與 Inter -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6EC" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>2027 元旦宜蘭親子遊</title>
+
+  <!-- 載入 Google Fonts：Noto Sans TC 與 Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Tailwind 自訂溫馨手繪配色
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            cream: '#FDF8EE',
-            card: '#FFFDF8',
-            sage: '#4A7C59',
-            'sage-light': '#7BA687',
-            'sage-pale': '#EBF3ED',
-            terracotta: '#D96B43',
-            'terracotta-pale': '#FCEEE8',
-            gold: '#F5D58E',
-            'gold-dark': '#E6B655',
-            'gold-pale': '#FDF6E2',
-            coffee: '#3D2E22',
-            'coffee-muted': '#736052',
-            borderwarm: '#E8DEC8'
-          },
           fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif']
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6EC',
+            paper: '#FFFDF8',
+            coffee: '#4A3525',
+            'coffee-light': '#7A6352',
+            terracotta: '#D66541',
+            'terracotta-pale': '#FCEEE8',
+            sage: '#4E7D5B',
+            'sage-pale': '#EDF4EE',
+            gold: '#F6CA70',
+            'gold-dark': '#D5982B',
+            'gold-pale': '#FDF5E1',
+            sky: '#5D93B8',
+            'sky-pale': '#EAF3F9',
+          },
+          boxShadow: {
+            card: '0 4px 16px -2px rgba(74, 53, 37, 0.08), 0 1px 4px rgba(74, 53, 37, 0.04)',
+            nav: '0 -4px 20px rgba(74, 53, 37, 0.08)',
           }
         }
       }
@@ -40,561 +47,520 @@
   </script>
 
   <style>
-    /* 基礎頁面設定與紙張溫潤質感 */
+    /* 基礎字級變數，供長輩大字體模式切換 */
     html {
       font-size: 16px;
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
     }
+    html.font-lg {
+      font-size: 18px;
+    }
+    html.font-xl {
+      font-size: 20px;
+    }
+
     body {
-      background-color: #F3ECDC;
-      color: #3D2E22;
-      font-family: "Noto Sans TC", Inter, sans-serif;
-      margin: 0;
-      padding: 0;
+      background-color: #FAF6EC;
+      color: #4A3525;
+      overflow-x: hidden;
     }
 
-    /* 手繪感柔和陰影 */
-    .paper-card {
-      background-color: #FFFDF8;
-      border: 1.5px solid #E8DEC8;
-      box-shadow: 0 4px 12px rgba(61, 46, 34, 0.06);
+    /* 底部安全區高度支援（iPhone 底部橫條） */
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
 
-    /* 虛線公路時間軸 */
-    .road-timeline {
-      position: relative;
+    /* 卡片跳轉高亮動畫 */
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(214, 101, 65, 0.55); border-color: #D66541; }
+      50% { box-shadow: 0 0 0 8px rgba(214, 101, 65, 0.12); border-color: #D66541; }
+      100% { box-shadow: 0 4px 16px -2px rgba(74, 53, 37, 0.08); border-color: #EFE6D5; }
     }
-    .road-timeline::before {
-      content: "";
+    .card-highlight {
+      animation: highlightPulse 1.6s ease-out;
+    }
+
+    /* 時間軸虛線 */
+    .timeline-track::before {
+      content: '';
       position: absolute;
-      left: 13px;
+      left: 15px;
       top: 24px;
       bottom: 24px;
-      width: 6px;
-      background: repeating-linear-gradient(
-        to bottom,
-        #C5BEB0 0px,
-        #C5BEB0 10px,
-        transparent 10px,
-        transparent 18px
-      );
-      border-radius: 3px;
+      width: 4px;
+      background-image: linear-gradient(to bottom, #C8BBAE 55%, transparent 45%);
+      background-size: 4px 14px;
+      border-radius: 2px;
       z-index: 0;
     }
 
-    /* 切換分頁淡入微動畫 */
+    /* 分頁淡入動畫 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .tab-pane {
-      display: none;
-      animation: fadeSlideUp 0.25s ease-out;
-    }
-    .tab-pane.active {
-      display: block;
-    }
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      animation: fadeIn 0.22s ease-out;
     }
 
-    /* 底部導覽列按鈕微彈回饋 */
-    .nav-btn {
-      transition: transform 0.15s ease, color 0.15s ease;
+    /* 自訂勾選框樣式 */
+    .check-item input:checked + .check-box {
+      background-color: #4E7D5B;
+      border-color: #4E7D5B;
     }
-    .nav-btn:active {
-      transform: scale(0.92);
+    .check-item input:checked + .check-box svg {
+      opacity: 1;
+      transform: scale(1);
     }
-
-    /* 卡片高亮閃爍（從總覽跳轉時使用） */
-    @keyframes highlightPulse {
-      0% { box-shadow: 0 0 0 0 rgba(217, 107, 82, 0.5); }
-      70% { box-shadow: 0 0 0 12px rgba(217, 107, 82, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(217, 107, 82, 0); }
-    }
-    .highlight-card {
-      animation: highlightPulse 1.2s ease-out;
-      border-color: #D96B52 !important;
-    }
-
-    /* 自訂捲軸（桌面瀏覽時美觀） */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FDF8EE;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D9CCB4;
-      border-radius: 9999px;
+    .check-item input:checked ~ .check-label {
+      text-decoration: line-through;
+      color: #9C8979;
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center">
+<body class="font-sans antialiased min-h-screen flex flex-col items-center">
 
-  <!-- 手機 App 主容器（電腦版置中顯示如手機 App） -->
-  <div class="w-full max-w-[480px] min-h-screen bg-cream shadow-2xl relative flex flex-col overflow-x-hidden">
+  <!-- 主應用程式容器（手機優先，桌面居中呈現） -->
+  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-cream">
 
-    <!-- ==================== 頂部固定工具列 ==================== -->
-    <header class="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-borderwarm shadow-sm px-3 py-2 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+    <!-- ==================== 頂部固定標頭 ==================== -->
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#EADFD0] px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-full bg-terracotta text-white flex items-center justify-center font-black text-lg shadow-sm border-2 border-white">
           宜
-        </span>
-        <div class="truncate">
-          <h1 class="font-bold text-coffee text-sm leading-tight truncate">2027 元旦宜蘭親子遊</h1>
-          <p class="text-[11px] text-coffee-muted leading-tight">1/1(五) － 1/2(六) ‧ 6人自駕</p>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-black text-base text-coffee leading-tight truncate">2027 元旦宜蘭親子遊</h1>
+          <p class="text-xs text-coffee-light font-medium leading-tight mt-0.5">1/1(五) – 1/2(六) ・ 6人同行</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <!-- 字體大小切換鈕 -->
-        <button id="fontSizeBtn" onclick="cycleFontSize()" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-sage-pale text-sage border border-sage/30 font-bold text-xs flex items-center gap-1 active:scale-95 transition">
-          <span>字</span>
-          <span id="fontSizeLabel" class="bg-sage text-white px-1.5 py-0.5 rounded-md text-[10px]">標準</span>
+        <button id="btn-font-size" type="button" onclick="cycleFontSize()" aria-label="切換字體大小"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sage-pale border border-sage/30 text-sage font-bold text-xs shadow-sm active:scale-95 transition">
+          <span class="text-sm leading-none">字</span>
+          <span id="font-size-label" class="bg-sage text-white px-1.5 py-0.5 rounded-md text-[11px] leading-none">標準</span>
         </button>
 
-        <!-- 存到桌面教學鈕 -->
-        <button onclick="openModal('installModal')" class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-gold-pale text-coffee border border-gold-dark/40 font-bold text-xs flex items-center gap-1 active:scale-95 transition">
-          <span>📱</span>
-          <span class="hidden sm:inline">存到桌面</span>
+        <!-- 加入主畫面教學鈕 -->
+        <button type="button" onclick="openInstallModal()" aria-label="存到手機桌面教學"
+          class="w-9 h-9 rounded-xl bg-gold-pale border border-gold-dark/30 text-coffee flex items-center justify-center shadow-sm active:scale-95 transition" title="加到手機桌面">
+          <span class="text-base leading-none">📱</span>
         </button>
       </div>
     </header>
 
-    <!-- ==================== 主內容捲動區（底部預留導覽列空間） ==================== -->
-    <main class="flex-1 pb-24 px-3.5 pt-3">
+    <!-- ==================== 主要內容區 ==================== -->
+    <main class="flex-1 px-3.5 pt-4 pb-28 space-y-4">
 
-      <!-- =========================================================
-           分頁一：總覽 (tab-overview)
-      ========================================================== -->
-      <section id="tab-overview" class="tab-pane active space-y-4">
+      <!-- ====================================================
+           分頁一：總覽 (Overview)
+           ==================================================== -->
+      <section id="tab-overview" class="tab-pane space-y-4">
 
-        <!-- 溫暖手繪海報風主視覺卡 -->
-        <div class="paper-card rounded-3xl p-4 relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FDF6E4] to-[#EDF4EE]">
-          <!-- 背景手繪山巒、雲朵與喜氣紅燈籠 SVG -->
-          <svg viewBox="0 0 400 180" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-85" preserveAspectRatio="xMidYMid slice">
-            <!-- 遠方宜蘭山嵐 -->
-            <path d="M0 148 Q75 95 160 135 T320 120 T400 140 L400 180 L0 180 Z" fill="#C7DEC9" opacity="0.65" />
-            <path d="M0 160 Q110 115 220 148 T400 132 L400 180 L0 180 Z" fill="#A9CBAE" opacity="0.7" />
-            <!-- 可愛白雲 -->
-            <g fill="#FFFFFF" opacity="0.85">
-              <path d="M22 36 Q28 26 38 30 Q46 22 56 30 Q64 30 64 38 L22 38 Z" />
-              <path d="M318 112 Q325 103 335 106 Q344 98 354 106 Q362 106 362 114 L318 114 Z" />
+        <!-- 海報風格主視覺卡片 -->
+        <div class="relative overflow-hidden rounded-3xl bg-paper border-2 border-[#E6DAC8] shadow-card">
+          <!-- 背景手繪山巒與紅燈籠 SVG -->
+          <svg viewBox="0 0 400 220" class="w-full h-auto block" aria-hidden="true">
+            <!-- 天空奶油漸層 -->
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFDF6" />
+                <stop offset="100%" stop-color="#F6F0E0" />
+              </linearGradient>
+              <linearGradient id="bannerGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FDE3A7" />
+                <stop offset="100%" stop-color="#F3C264" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#skyGrad)" />
+
+            <!-- 裝飾雲朵與煙火星星 -->
+            <g fill="#FFFFFF" stroke="#8FB2C9" stroke-width="1.5" opacity="0.9">
+              <path d="M25,42 Q30,30 42,32 Q50,24 60,32 Q70,32 70,42 Z" />
+              <path d="M328,55 Q333,45 344,47 Q352,40 361,47 Q370,47 370,55 Z" />
             </g>
-            <!-- 右上喜氣紅燈籠 1 -->
+            <!-- 左上小煙火 -->
+            <g stroke="#D66541" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+              <line x1="48" y1="16" x2="48" y2="21" />
+              <line x1="48" y1="27" x2="48" y2="32" />
+              <line x1="40" y1="24" x2="45" y2="24" />
+              <line x1="51" y1="24" x2="56" y2="24" />
+            </g>
+            <!-- 右上紅燈籠 -->
             <g transform="translate(332, 6)">
-              <line x1="12" y1="0" x2="12" y2="8" stroke="#3D2E22" stroke-width="1.5" />
-              <ellipse cx="12" cy="18" rx="10" ry="11" fill="#E35D44" stroke="#3D2E22" stroke-width="1.5" />
-              <rect x="8" y="6" width="8" height="3" rx="1" fill="#F5D58E" stroke="#3D2E22" stroke-width="1" />
-              <rect x="8" y="28" width="8" height="3" rx="1" fill="#F5D58E" stroke="#3D2E22" stroke-width="1" />
-              <line x1="12" y1="31" x2="12" y2="39" stroke="#E35D44" stroke-width="2" />
+              <line x1="12" y1="0" x2="12" y2="10" stroke="#7A5230" stroke-width="1.5" />
+              <ellipse cx="12" cy="18" rx="9" ry="8" fill="#E65A41" stroke="#4A3525" stroke-width="1.5" />
+              <ellipse cx="12" cy="18" rx="4" ry="8" fill="none" stroke="#F6CA70" stroke-width="1" />
+              <line x1="12" y1="26" x2="12" y2="32" stroke="#D5982B" stroke-width="2" />
             </g>
-            <!-- 右上喜氣紅燈籠 2 -->
-            <g transform="translate(362, 18) scale(0.85)">
-              <line x1="12" y1="0" x2="12" y2="8" stroke="#3D2E22" stroke-width="1.5" />
-              <ellipse cx="12" cy="18" rx="10" ry="11" fill="#F2795A" stroke="#3D2E22" stroke-width="1.5" />
-              <rect x="8" y="6" width="8" height="3" rx="1" fill="#F5D58E" stroke="#3D2E22" stroke-width="1" />
-              <rect x="8" y="28" width="8" height="3" rx="1" fill="#F5D58E" stroke="#3D2E22" stroke-width="1" />
-              <line x1="12" y1="31" x2="12" y2="38" stroke="#F2795A" stroke-width="2" />
+            <g transform="translate(358, 12)">
+              <line x1="14" y1="0" x2="14" y2="10" stroke="#7A5230" stroke-width="1.5" />
+              <ellipse cx="14" cy="20" rx="11" ry="9.5" fill="#D94B38" stroke="#4A3525" stroke-width="1.5" />
+              <ellipse cx="14" cy="20" rx="5" ry="9.5" fill="none" stroke="#F6CA70" stroke-width="1" />
+              <line x1="14" y1="29.5" x2="14" y2="37" stroke="#D5982B" stroke-width="2" />
             </g>
-            <!-- 星芒點綴 -->
-            <path d="M58 68 L61 62 L64 68 L70 71 L64 74 L61 80 L58 74 L52 71 Z" fill="#E6B655" />
-            <circle cx="318" cy="54" r="3" fill="#D96B52" opacity="0.7" />
+
+            <!-- 遠山與近山 -->
+            <path d="M0,165 Q65,118 145,148 T290,136 T400,152 L400,220 L0,220 Z" fill="#C7DAC4" />
+            <path d="M0,182 Q95,146 205,172 T400,162 L400,220 L0,220 Z" fill="#A6C5A3" />
+
+            <!-- 緞帶標題框（單行置中不換行） -->
+            <rect x="26" y="42" width="348" height="56" rx="16" fill="url(#bannerGrad)" stroke="#4A3525" stroke-width="2.5" />
+            <text x="200" y="78" text-anchor="middle" font-size="25" font-weight="900" fill="#4A3525" letter-spacing="1.5">2027 元旦宜蘭親子遊</text>
+
+            <!-- 日期膠囊 -->
+            <rect x="108" y="108" width="184" height="32" rx="16" fill="#FFFDF8" stroke="#4A3525" stroke-width="2" />
+            <text x="200" y="129" text-anchor="middle" font-size="15" font-weight="800" fill="#D66541">1/1 (五) － 1/2 (六)</text>
           </svg>
 
-          <!-- 復古捲軸緞帶標題 -->
-          <div class="relative z-10 flex flex-col items-center text-center pt-1">
-            <div class="relative inline-block bg-gradient-to-b from-[#FAE6B1] to-[#F2CD7B] border-2 border-coffee rounded-2xl px-4 py-2 shadow-sm">
-              <span class="text-lg sm:text-xl font-black tracking-wide text-coffee whitespace-nowrap">2027 元旦宜蘭親子遊</span>
-            </div>
-            <div class="mt-2 inline-block bg-[#FFF8E7] border-2 border-coffee rounded-full px-4 py-0.5 text-sm font-bold text-terracotta shadow-sm">
-              1/1 (五) － 1/2 (六)
-            </div>
-
-            <!-- 6人家庭標籤 -->
-            <div class="mt-3.5 flex flex-wrap justify-center gap-1.5 text-xs font-bold">
-              <span class="bg-card/90 border border-borderwarm text-coffee px-2.5 py-1 rounded-full">🚗 6人三代同堂自駕</span>
-              <span class="bg-card/90 border border-borderwarm text-sage px-2.5 py-1 rounded-full">♿ 輪椅友善慢遊</span>
-              <span class="bg-card/90 border border-borderwarm text-terracotta px-2.5 py-1 rounded-full">♨️ 2天1夜泡湯行</span>
-            </div>
+          <!-- 行程特色標籤 -->
+          <div class="px-4 pb-4 -mt-10 relative z-10 flex flex-wrap justify-center gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-paper/95 border border-[#E6DAC8] shadow-sm text-xs font-bold text-coffee whitespace-nowrap">
+              🚗 6人三代同堂自駕
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-paper/95 border border-[#E6DAC8] shadow-sm text-xs font-bold text-sage whitespace-nowrap">
+              ♿ 輪椅友善慢遊
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-paper/95 border border-[#E6DAC8] shadow-sm text-xs font-bold text-terracotta whitespace-nowrap">
+              ♨️ 2天1夜泡湯行
+            </span>
           </div>
         </div>
 
-        <!-- 住宿資訊快捷卡 -->
-        <div class="paper-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta">🏨 住宿快捷卡</span>
-            <span class="text-xs font-semibold text-coffee-muted">入住 15:00 ｜ 退房 12:00</span>
+        <!-- 住宿快捷卡（唯一保留撥打飯店按鈕處） -->
+        <div class="rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-bold text-xs whitespace-nowrap">
+              🏨 住宿快捷卡
+            </span>
+            <span class="text-xs font-bold text-coffee-light whitespace-nowrap">入住 15:00 ｜ 退房 12:00</span>
           </div>
-          <h2 class="text-lg font-bold text-coffee">帥王溫泉大飯店</h2>
-          <p class="text-sm text-coffee-muted mt-0.5">📍 宜蘭縣礁溪鄉公園路 1 號</p>
-          <p class="text-xs text-sage mt-1 font-medium">✨ 附免費停車場與溫泉湯池，鄰近礁溪市區與湯圍溝</p>
 
-          <div class="grid grid-cols-2 gap-2.5 mt-3.5">
-            <a href="tel:039874591" class="min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm shadow-sm active:scale-95 transition">
+          <div>
+            <h2 class="text-xl font-black text-coffee">帥王溫泉大飯店</h2>
+            <p class="text-sm text-coffee-light mt-1 flex items-start gap-1">
+              <span class="shrink-0">📍</span>
+              <span>宜蘭縣礁溪鄉公園路 1 號</span>
+            </p>
+            <p class="text-xs text-coffee-light mt-1.5 bg-cream rounded-xl p-2.5 leading-relaxed">
+              ✨ 附設免費停車場與溫泉湯池，鄰近礁溪市區與湯圍溝，晚上散步覓食超方便。
+            </p>
+          </div>
+
+          <!-- 保留「撥打飯店」與「地圖導航」左右對稱 -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <a href="tel:039874591" class="min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
               <span>📞</span> 撥打飯店
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=帥王溫泉大飯店+宜蘭縣礁溪鄉公園路1號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm shadow-sm active:scale-95 transition">
+            <a href="https://www.google.com/maps/search/?api=1&query=帥王溫泉大飯店+宜蘭縣礁溪鄉公園路1號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
               <span>🧭</span> 地圖導航
             </a>
           </div>
         </div>
 
-        <!-- 兩天行程路線總覽（可點擊跳轉） -->
-        <div class="paper-card rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-base font-bold text-coffee flex items-center gap-1.5">
-              <span>🗺️</span> 兩天路線總覽
-            </h2>
-            <span class="text-xs text-coffee-muted">點擊站點看詳情</span>
+        <!-- 連假交通與避塞攻略卡 -->
+        <div class="rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-gold-pale text-gold-dark flex items-center justify-center text-base">🚦</span>
+            <h2 class="text-base font-black text-coffee">元旦連假交通＆避塞攻略</h2>
           </div>
 
-          <!-- Day 1 清單 -->
-          <div class="mb-3">
-            <div class="text-xs font-bold text-sage bg-sage-pale inline-block px-2.5 py-0.5 rounded-full mb-2">Day 1 ‧ 1/1 (五) 宜蘭市區 ➔ 三星 ➔ 礁溪</div>
-            <div class="space-y-2">
-              <button onclick="jumpToStop('day1', 'stop-1')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🚗 板橋四維公園出發</div>
-                  <div class="text-xs text-coffee-muted">09:00 準時出發 ‧ 國5直奔宜蘭</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day1', 'stop-2')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🍲 蒜味肉羹（多店備案）</div>
-                  <div class="text-xs text-coffee-muted">12:30 – 13:30 ‧ 宜蘭市區午餐</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day1', 'stop-3')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🌿 星寶蔥體驗農場 DIY</div>
-                  <div class="text-xs text-coffee-muted">14:30 – 16:00 ‧ 拔蔥做餅＋餵梅花鹿</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day1', 'stop-4')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-terracotta/40 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🥟 何家三星蔥餡餅 <span class="text-[10px] bg-terracotta text-white px-1.5 py-0.5 rounded-md ml-1">新增</span></div>
-                  <div class="text-xs text-coffee-muted">16:00 – 16:30 ‧ 爆蔥現煎下午茶</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day1', 'stop-5')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">♨️ 帥王溫泉大飯店</div>
-                  <div class="text-xs text-coffee-muted">17:15 – 18:00 ‧ 入住泡湯＋礁溪晚餐</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
+          <div class="space-y-2.5 text-xs leading-relaxed">
+            <div class="rounded-2xl bg-terracotta-pale/70 border border-terracotta/25 p-3">
+              <div class="font-black text-terracotta mb-1">🚗 去程（1/1 週五 09:00 板橋出發）</div>
+              <p class="text-coffee">
+                遇元旦南下尖峰，預估車程 <strong>3～4 小時</strong>。走台64接國3轉國5，<strong>切勿聽信導航下交流道走小路</strong>（匝道儀控重排會更久）。
+              </p>
             </div>
-          </div>
-
-          <!-- Day 2 清單 -->
-          <div>
-            <div class="text-xs font-bold text-terracotta bg-terracotta-pale inline-block px-2.5 py-0.5 rounded-full mb-2">Day 2 ‧ 1/2 (六) 礁溪 ➔ 蘇澳 ➔ 南方澳</div>
-            <div class="space-y-2">
-              <button onclick="jumpToStop('day2', 'stop-6')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-terracotta/40 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">6</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🛍️ 礁溪伴手禮：義珍香＆奕順軒 <span class="text-[10px] bg-terracotta text-white px-1.5 py-0.5 rounded-md ml-1">新增</span></div>
-                  <div class="text-xs text-coffee-muted">09:00 – 10:30 ‧ 爆漿饅頭與奶凍捲採買</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day2', 'stop-7')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">7</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🍗 番割田甕缸雞</div>
-                  <div class="text-xs text-coffee-muted">11:30 – 13:00 ‧ 招牌脆皮烤雞午餐</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day2', 'stop-8')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">8</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🐟 大鯖魚夢工廠</div>
-                  <div class="text-xs text-coffee-muted">13:15 – 14:15 ‧ 室內有電梯無障礙逛展</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
-
-              <button onclick="jumpToStop('day2', 'stop-9')" class="w-full min-h-[44px] text-left flex items-center gap-3 p-2.5 rounded-xl bg-cream hover:bg-gold-pale/60 border border-borderwarm/70 transition active:scale-[0.99]">
-                <span class="w-7 h-7 rounded-full bg-terracotta text-white font-bold text-sm flex items-center justify-center shrink-0">9</span>
-                <div class="flex-1 min-w-0">
-                  <div class="font-bold text-sm text-coffee truncate">🙏 南方澳南天宮金媽祖</div>
-                  <div class="text-xs text-coffee-muted">14:30 – 15:15 ‧ 參拜祈福賞漁港</div>
-                </div>
-                <span class="text-coffee-muted text-sm">➔</span>
-              </button>
+            <div class="rounded-2xl bg-sage-pale border border-sage/30 p-3">
+              <div class="font-black text-sage mb-1">✅ 回程優勢（1/2 週六 國5北向高乘載）</div>
+              <p class="text-coffee">
+                13:00–18:00 實施高乘載管制（需滿 3 人），<strong>本團 6 人完全符合資格！</strong>建議 <strong>15:00–15:30</strong> 從蘇澳交流道走高乘載車道北返。
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- 連假避塞與交通攻略卡 -->
-        <div class="paper-card rounded-2xl p-4 space-y-3">
-          <h2 class="text-base font-bold text-coffee flex items-center gap-1.5">
-            <span>🚦</span> 連假避塞與交通攻略
-          </h2>
-
-          <!-- 去程提醒 -->
-          <div class="rounded-xl bg-terracotta-pale/70 border border-terracotta/30 p-3">
-            <div class="font-bold text-sm text-terracotta flex items-center gap-1.5">
-              <span>⚠️</span> 去程攻略（1/1 09:00 板橋出發）
-            </div>
-            <p class="text-xs text-coffee mt-1 leading-relaxed">
-              走 <strong>台64線 ➔ 國道3號 ➔ 國道5號</strong>，預估連假車程約 3～4 小時。
-            </p>
-            <p class="text-xs text-terracotta font-bold mt-1.5 leading-relaxed">
-              🚫 切勿聽信導航下交流道走替代小路！南港系統至坪林段車多，連假匝道嚴格儀控，下來重排反而塞更久。
-            </p>
+        <!-- 兩日路線快速導覽（點擊自動跳轉對應卡片） -->
+        <div class="rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-coffee flex items-center gap-1.5">
+              <span>🗺️</span> 兩日九站快速跳轉
+            </h2>
+            <span class="text-[11px] font-bold text-coffee-light">點擊直接查看</span>
           </div>
 
-          <!-- 回程高乘載 -->
-          <div class="rounded-xl bg-sage-pale border border-sage/30 p-3">
-            <div class="font-bold text-sm text-sage flex items-center gap-1.5">
-              <span>✅</span> 回程優勢（1/2 下午國5北向高乘載）
+          <!-- Day 1 列表 -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-black text-terracotta px-1">DAY 1・1/1 (五) 玩三星泡礁溪</div>
+            <div class="grid grid-cols-1 gap-1.5">
+              <button type="button" onclick="jumpToStop('day1', 'stop-1')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-terracotta-pale/60 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-terracotta text-white text-xs font-black flex items-center justify-center">1</span>
+                  <span class="font-bold text-sm text-coffee truncate">板橋四維公園出發</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">09:00 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day1', 'stop-2')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-terracotta-pale/60 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-terracotta text-white text-xs font-black flex items-center justify-center">2</span>
+                  <span class="font-bold text-sm text-coffee truncate">宜蘭市區蒜味肉羹</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">12:30 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day1', 'stop-3')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-terracotta-pale/60 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-terracotta text-white text-xs font-black flex items-center justify-center">3</span>
+                  <span class="font-bold text-sm text-coffee truncate">星寶蔥體驗農場 DIY</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">14:30 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day1', 'stop-4')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-terracotta-pale/60 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-terracotta text-white text-xs font-black flex items-center justify-center">4</span>
+                  <span class="font-bold text-sm text-coffee truncate">何家三星蔥餡餅</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">16:00 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day1', 'stop-5')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-terracotta-pale/60 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-terracotta text-white text-xs font-black flex items-center justify-center">5</span>
+                  <span class="font-bold text-sm text-coffee truncate">帥王溫泉大飯店</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">17:00 ➔</span>
+              </button>
             </div>
-            <p class="text-xs text-coffee mt-1 leading-relaxed">
-              1/2 下午 <strong>13:00～18:00</strong> 國5北向實施高乘載管制（需滿 3 人）。<strong>本團 6 人完全符合資格</strong>，可直接走高乘載車道！
-            </p>
-            <p class="text-xs text-sage font-bold mt-1.5 leading-relaxed">
-              ⏰ 建議 15:00～15:30 從蘇澳交流道北返，避開傍晚大塞車。
-            </p>
+          </div>
+
+          <!-- Day 2 列表 -->
+          <div class="space-y-1.5 pt-1">
+            <div class="text-xs font-black text-sage px-1">DAY 2・1/2 (六) 買伴手逛蘇澳</div>
+            <div class="grid grid-cols-1 gap-1.5">
+              <button type="button" onclick="jumpToStop('day2', 'stop-6')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-sage-pale/70 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-sage text-white text-xs font-black flex items-center justify-center">6</span>
+                  <span class="font-bold text-sm text-coffee truncate">義珍香＆奕順軒採買</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">09:00 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day2', 'stop-7')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-sage-pale/70 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-sage text-white text-xs font-black flex items-center justify-center">7</span>
+                  <span class="font-bold text-sm text-coffee truncate">番割田甕缸雞</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">11:30 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day2', 'stop-8')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-sage-pale/70 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-sage text-white text-xs font-black flex items-center justify-center">8</span>
+                  <span class="font-bold text-sm text-coffee truncate">大鯖魚夢工廠</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">13:15 ➔</span>
+              </button>
+              <button type="button" onclick="jumpToStop('day2', 'stop-9')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-cream hover:bg-sage-pale/70 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 shrink-0 rounded-full bg-sage text-white text-xs font-black flex items-center justify-center">9</span>
+                  <span class="font-bold text-sm text-coffee truncate">南方澳南天宮金媽祖</span>
+                </div>
+                <span class="text-xs font-bold text-coffee-light whitespace-nowrap">14:20 ➔</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           分頁二：Day 1 (1/1) (tab-day1)
-      ========================================================== -->
-      <section id="tab-day1" class="tab-pane space-y-4">
-        <div class="flex items-center justify-between px-1">
-          <div>
-            <span class="text-xs font-bold text-sage bg-sage-pale px-2.5 py-0.5 rounded-full">DAY 1 ‧ 2027/1/1 (五)</span>
-            <h2 class="text-lg font-bold text-coffee mt-1">宜蘭美食 ‧ 三星蔥 DIY ‧ 礁溪泡湯</h2>
-          </div>
+      <!-- ====================================================
+           分頁二：Day 1 (1月1日 週五)
+           ==================================================== -->
+      <section id="tab-day1" class="tab-pane hidden space-y-4">
+        <!-- Day 1 頂部標題橫幅 -->
+        <div class="rounded-3xl bg-gradient-to-r from-[#F9E3C6] to-[#F6D5A8] border border-gold-dark/30 p-4 shadow-sm">
+          <div class="text-xs font-black text-terracotta tracking-wider">DAY 1 ・ 2027/01/01 (週五・元旦)</div>
+          <h2 class="text-lg font-black text-coffee mt-0.5">板橋 ➔ 肉羹 ➔ 拔蔥 ➔ 蔥餡餅 ➔ 泡湯</h2>
+          <p class="text-xs text-coffee-light mt-1">節奏放慢，保留彈性時間給元旦車潮與長輩休息。</p>
         </div>
 
-        <!-- 虛線公路時間軸 -->
-        <div class="road-timeline space-y-5 pl-9">
+        <!-- 時間軸行程卡片列表 -->
+        <div class="relative timeline-track space-y-4 pl-9">
 
-          <!-- ① 板橋出發 -->
-          <article id="stop-1" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">1</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">09:00 出發</span>
-              <span class="text-[11px] text-coffee-muted whitespace-nowrap">車程約 3～4 小時</span>
+          <!-- ① 板橋四維公園出發 -->
+          <article id="stop-1" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">1</span>
+
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">09:00 出發</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">預估車程 3–4hr</span>
             </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">板橋四維公園出發</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 新北市板橋區陽明街 172 號（近板橋區英士路）</p>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：銀色休旅車＋行道樹＋公園長椅 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#F4F9F4] to-[#E9F2E8] border border-sage/20 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
-                <!-- 地面與公路 -->
-                <rect x="0" y="64" width="260" height="24" rx="8" fill="#D5D2CA" />
-                <line x1="12" y1="76" x2="248" y2="76" stroke="#FFFDF8" stroke-width="2.5" stroke-dasharray="10 8" stroke-linecap="round" />
-                <!-- 左側行道樹 -->
-                <g transform="translate(18, 18)">
-                  <rect x="11" y="28" width="6" height="18" rx="2" fill="#8C6239" stroke="#3D2E22" stroke-width="1.5" />
-                  <circle cx="14" cy="20" r="13" fill="#8AB17D" stroke="#3D2E22" stroke-width="1.5" />
-                  <circle cx="8" cy="24" r="8" fill="#749E67" stroke="#3D2E22" stroke-width="1.5" />
-                </g>
+            <h3 class="text-lg font-black text-coffee leading-snug">板橋四維公園出發</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>新北市板橋區陽明街 172 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：銀色休旅車出發 -->
+            <div class="my-3 rounded-2xl bg-[#EEF5EC] border border-[#DCE8D8] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <path d="M0,65 Q55,35 120,52 T220,45 L220,82 L0,82 Z" fill="#C9DEC4" />
+                <rect x="0" y="64" width="220" height="14" fill="#A5A9AD" />
+                <line x1="10" y1="71" x2="210" y2="71" stroke="#FFF" stroke-width="2" stroke-dasharray="10 8" />
                 <!-- 銀色休旅車 -->
-                <g transform="translate(72, 24)">
-                  <path d="M12 22 L22 8 L76 8 L88 22 L94 24 Q98 25 98 30 L98 38 L6 38 L6 28 Q6 23 12 22 Z" fill="#D8DDE2" stroke="#3D2E22" stroke-width="1.8" stroke-linejoin="round" />
+                <g transform="translate(65, 22)">
+                  <!-- 車頂行李 -->
+                  <rect x="22" y="2" width="24" height="8" rx="3" fill="#C97B4B" stroke="#4A3525" stroke-width="1.8" />
+                  <rect x="48" y="4" width="16" height="6" rx="2" fill="#E6A94D" stroke="#4A3525" stroke-width="1.8" />
+                  <!-- 車身 -->
+                  <path d="M12,38 L12,24 Q14,12 28,12 L68,12 Q80,12 86,23 L94,26 Q98,28 98,35 L98,38 Z" fill="#DCE1E5" stroke="#4A3525" stroke-width="2" />
                   <!-- 車窗 -->
-                  <path d="M25 12 L46 12 L46 21 L18 21 Z" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.4" stroke-linejoin="round" />
-                  <path d="M51 12 L73 12 L81 21 L51 21 Z" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.4" stroke-linejoin="round" />
-                  <!-- 車燈 -->
-                  <rect x="92" y="26" width="5" height="5" rx="1.5" fill="#F5D58E" stroke="#3D2E22" stroke-width="1.2" />
-                  <!-- 輪胎 -->
-                  <circle cx="24" cy="39" r="8.5" fill="#4A4A4A" stroke="#3D2E22" stroke-width="1.8" />
-                  <circle cx="24" cy="39" r="3.5" fill="#E5E7EB" />
-                  <circle cx="78" cy="39" r="8.5" fill="#4A4A4A" stroke="#3D2E22" stroke-width="1.8" />
-                  <circle cx="78" cy="39" r="3.5" fill="#E5E7EB" />
-                </g>
-                <!-- 公園長椅 -->
-                <g transform="translate(194, 40)">
-                  <rect x="4" y="4" width="38" height="6" rx="2" fill="#C98A55" stroke="#3D2E22" stroke-width="1.4" />
-                  <rect x="2" y="13" width="42" height="5" rx="2" fill="#B57543" stroke="#3D2E22" stroke-width="1.4" />
-                  <line x1="8" y1="10" x2="8" y2="24" stroke="#3D2E22" stroke-width="2" stroke-linecap="round" />
-                  <line x1="38" y1="10" x2="38" y2="24" stroke="#3D2E22" stroke-width="2" stroke-linecap="round" />
+                  <rect x="22" y="16" width="18" height="10" rx="2" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.5" />
+                  <rect x="44" y="16" width="18" height="10" rx="2" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.5" />
+                  <path d="M66,16 L76,16 L82,26 L66,26 Z" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.5" />
+                  <!-- 車輪 -->
+                  <circle cx="28" cy="39" r="8" fill="#4A3525" />
+                  <circle cx="28" cy="39" r="3.5" fill="#E6E6E6" />
+                  <circle cx="78" cy="39" r="8" fill="#4A3525" />
+                  <circle cx="78" cy="39" r="3.5" fill="#E6E6E6" />
                 </g>
               </svg>
             </div>
 
-            <!-- 貼心提醒 -->
-            <div class="rounded-xl bg-gold-pale/80 border border-gold-dark/30 p-2.5 text-xs text-coffee leading-relaxed">
-              <strong class="text-terracotta">🚗 駕駛貼心提醒：</strong> 走台64線 ➔ 國3 ➔ 國5。南港至坪林段車多，<strong>切勿下交流道走小路</strong>，乖乖排主線最省時！
+            <div class="rounded-xl bg-terracotta-pale/70 border border-terracotta/25 p-2.5 text-xs text-coffee leading-relaxed">
+              <strong class="text-terracotta">🚗 駕駛提醒：</strong> 走台64接國道3號再轉國道5號。南港至坪林段易回堵，<strong>請勿下交流道走替代小路</strong>，順排最省時。
             </div>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=新北市板橋區陽明街172號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm shadow-sm active:scale-95 transition">
-              <span>🧭</span> Google 地圖導航
+            <a href="https://www.google.com/maps/search/?api=1&query=新北市板橋區陽明街172號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
             </a>
           </article>
 
-          <!-- ② 蒜味肉羹（多店備案） -->
-          <article id="stop-2" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">2</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">12:30–13:30</span>
-              <span class="text-[11px] text-coffee-muted whitespace-nowrap">宜蘭市區午餐</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">宜蘭市區蒜味肉羹（多店備案）</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">🍲 同門三家任選，現場視排隊人潮彈性切換</p>
+          <!-- ② 宜蘭市區蒜味肉羹（多店備案） -->
+          <article id="stop-2" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">2</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：冒熱氣蒜味肉羹碗湯匙＋可愛大蒜頭 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#FFF9EE] to-[#F9EEDB] border border-gold-dark/25 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">12:30–13:30</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold-pale text-gold-dark font-bold text-[11px] whitespace-nowrap">午餐・3店備案</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">宜蘭市區蒜味肉羹</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭市舊城北路／泰山路／民族路一帶</span>
+            </p>
+
+            <!-- 可愛手繪插圖：蒜味肉羹與大蒜 -->
+            <div class="my-3 rounded-2xl bg-[#FDF5E7] border border-[#EFE0C4] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
                 <!-- 熱氣 -->
-                <path d="M98 22 Q94 14 98 8" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <path d="M112 20 Q108 11 112 5" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <path d="M126 22 Q122 14 126 8" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <!-- 肉羹大碗 -->
-                <g transform="translate(62, 24)">
-                  <path d="M8 20 Q8 52 50 52 Q92 52 92 20 Z" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.8" />
-                  <path d="M34 51 L34 56 L66 56 L66 51" fill="#E8DEC8" stroke="#3D2E22" stroke-width="1.6" />
-                  <!-- 湯面 -->
-                  <ellipse cx="50" cy="20" rx="42" ry="12" fill="#D8A46F" stroke="#3D2E22" stroke-width="1.6" />
-                  <!-- 肉羹塊 -->
-                  <ellipse cx="32" cy="21" rx="8" ry="5" fill="#B5754A" stroke="#3D2E22" stroke-width="1.2" />
-                  <ellipse cx="52" cy="18" rx="9" ry="5" fill="#C48558" stroke="#3D2E22" stroke-width="1.2" />
-                  <ellipse cx="66" cy="23" rx="7" ry="4.5" fill="#B5754A" stroke="#3D2E22" stroke-width="1.2" />
-                  <!-- 湯匙 -->
-                  <path d="M74 16 L98 2 Q102 0 104 3 Q105 6 101 8 L78 22 Z" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.5" />
-                </g>
-                <!-- 可愛大蒜頭 -->
-                <g transform="translate(178, 38)">
-                  <path d="M18 4 C18 14 4 18 4 30 C4 38 12 40 18 40 C24 40 32 38 32 30 C32 18 18 14 18 4 Z" fill="#FFF9EE" stroke="#3D2E22" stroke-width="1.6" />
-                  <path d="M18 12 C13 18 12 30 14 39" fill="none" stroke="#D9CCB4" stroke-width="1.4" />
-                  <path d="M18 12 C23 18 24 30 22 39" fill="none" stroke="#D9CCB4" stroke-width="1.4" />
-                  <!-- 小蒜瓣 -->
-                  <path d="M34 26 C40 24 46 32 42 38 C38 41 32 39 32 34 Z" fill="#FDF3DC" stroke="#3D2E22" stroke-width="1.5" />
+                <path d="M88,18 Q84,12 88,6" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
+                <path d="M104,16 Q100,10 104,4" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
+                <path d="M120,18 Q116,12 120,6" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
+                <!-- 碗 -->
+                <path d="M56,36 Q56,74 104,74 Q152,74 152,36 Z" fill="#FFFDF8" stroke="#4A3525" stroke-width="2.2" />
+                <ellipse cx="104" cy="36" rx="48" ry="12" fill="#D59A5C" stroke="#4A3525" stroke-width="2" />
+                <!-- 肉羹塊 -->
+                <ellipse cx="86" cy="36" rx="10" ry="5" fill="#B2693D" stroke="#4A3525" stroke-width="1.3" />
+                <ellipse cx="106" cy="39" rx="11" ry="5" fill="#A55C34" stroke="#4A3525" stroke-width="1.3" />
+                <ellipse cx="122" cy="34" rx="9" ry="4.5" fill="#B2693D" stroke="#4A3525" stroke-width="1.3" />
+                <!-- 湯匙 -->
+                <path d="M126,34 L154,14" stroke="#4A3525" stroke-width="4" stroke-linecap="round" />
+                <path d="M126,34 L154,14" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" />
+                <!-- 兩顆大蒜 -->
+                <g transform="translate(160, 48)">
+                  <path d="M12,4 Q22,12 20,22 Q12,26 4,22 Q2,12 12,4 Z" fill="#FAF0DC" stroke="#4A3525" stroke-width="1.8" />
+                  <path d="M24,10 Q32,16 30,24 Q24,26 18,22 Q18,15 24,10 Z" fill="#F5E6C8" stroke="#4A3525" stroke-width="1.8" />
                 </g>
               </svg>
             </div>
 
-            <!-- 貼心提醒 -->
-            <div class="rounded-xl bg-gold-pale/80 border border-gold-dark/30 p-2.5 text-xs text-coffee leading-relaxed">
-              <strong class="text-terracotta">👴 老小同行撇步：</strong> 抵達時先派 <strong>1 人下車抽號碼牌或排隊</strong>，駕駛再去停車，讓阿公阿嬤少站少等！
+            <div class="rounded-xl bg-sage-pale border border-sage/30 p-2.5 text-xs text-coffee leading-relaxed">
+              <strong class="text-sage">💡 省時撇步：</strong> 視現場人潮彈性選擇下方三家同門名店。建議先派 <strong>1 人下車抽號碼牌／排隊</strong>，駕駛再去停車。
             </div>
 
-            <!-- 可展開/收合的多店備案選單 -->
-            <div class="mt-3 border border-borderwarm rounded-xl overflow-hidden bg-cream">
-              <button onclick="toggleAccordion('garlicList', 'garlicArrow')" class="w-full min-h-[44px] px-3.5 py-2.5 flex items-center justify-between font-bold text-sm text-coffee bg-gold-pale/50">
-                <span>📋 展開 3 家同門蒜味肉羹備案</span>
-                <span id="garlicArrow" class="transition-transform duration-200">▼</span>
-              </button>
-              <div id="garlicList" class="divide-y divide-borderwarm/70">
-                <!-- 備案 1 -->
-                <div class="p-3 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-bold text-sm text-coffee">1. 阿娘給的蒜味肉羹</div>
-                    <div class="text-xs text-coffee-muted truncate">宜蘭市泰山路 239-1 號</div>
-                  </div>
-                  <a href="https://www.google.com/maps/search/?api=1&query=阿娘給的蒜味肉羹+宜蘭市泰山路239-1號" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-terracotta text-white font-bold text-xs shrink-0 flex items-center gap-1 active:scale-95 transition">
-                    🧭 導航
-                  </a>
+            <!-- 展開備案按鈕 -->
+            <button type="button" onclick="toggleBackupStores()" id="btn-backup-stores"
+              class="mt-3 min-h-[44px] w-full flex items-center justify-between px-4 rounded-xl bg-gold-pale border border-gold-dark/40 text-coffee font-bold text-sm active:scale-[0.99] transition">
+              <span>🍜 展開 3 家蒜味肉羹備案導航</span>
+              <span id="backup-arrow" class="transition-transform duration-200">▼</span>
+            </button>
+
+            <!-- 備案清單（預設收合） -->
+            <div id="backup-stores-list" class="hidden mt-2.5 space-y-2">
+              <div class="rounded-2xl bg-cream border border-[#E5D8C5] p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-black text-sm text-coffee">① 阿娘給的蒜味肉羹（旗艦店）</div>
+                  <div class="text-[11px] text-coffee-light mt-0.5">宜蘭市泰山路 239-1 號・空間較寬敞好停</div>
                 </div>
-                <!-- 備案 2 -->
-                <div class="p-3 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-bold text-sm text-coffee">2. 北門蒜味肉羹卡桑</div>
-                    <div class="text-xs text-coffee-muted truncate">宜蘭市舊城北路 159 號</div>
-                  </div>
-                  <a href="https://www.google.com/maps/search/?api=1&query=北門蒜味肉羹卡桑+宜蘭市" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-terracotta text-white font-bold text-xs shrink-0 flex items-center gap-1 active:scale-95 transition">
-                    🧭 導航
-                  </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=阿娘給的蒜味肉羹+宜蘭市泰山路239-1號" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-2 rounded-xl bg-terracotta text-white font-bold text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                  🧭 導航
+                </a>
+              </div>
+              <div class="rounded-2xl bg-cream border border-[#E5D8C5] p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-black text-sm text-coffee">② 傳承蒜味肉羹</div>
+                  <div class="text-[11px] text-coffee-light mt-0.5">宜蘭市舊城北路 148 號・老店周邊</div>
                 </div>
-                <!-- 備案 3 -->
-                <div class="p-3 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-bold text-sm text-coffee">3. 宣媽蒜味肉羹</div>
-                    <div class="text-xs text-coffee-muted truncate">宜蘭市舊城北路 141 號</div>
-                  </div>
-                  <a href="https://www.google.com/maps/search/?api=1&query=宣媽蒜味肉羹+宜蘭市" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-terracotta text-white font-bold text-xs shrink-0 flex items-center gap-1 active:scale-95 transition">
-                    🧭 導航
-                  </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=傳承蒜味肉羹+宜蘭市舊城北路148號" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-2 rounded-xl bg-terracotta text-white font-bold text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                  🧭 導航
+                </a>
+              </div>
+              <div class="rounded-2xl bg-cream border border-[#E5D8C5] p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-black text-sm text-coffee">③ 宣（原本北門）蒜味肉羹</div>
+                  <div class="text-[11px] text-coffee-light mt-0.5">宜蘭市民族路 391 號・人潮相對分散</div>
                 </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=宜蘭市民族路391號+蒜味肉羹" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-2 rounded-xl bg-terracotta text-white font-bold text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                  🧭 導航
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- ③ 三星蔥體驗農場 DIY -->
-          <article id="stop-3" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">3</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">14:30–16:00</span>
-              <span class="text-[11px] text-coffee-muted whitespace-nowrap">車程約 25～30 分</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">星寶蔥體驗農場 DIY</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 宜蘭縣三星鄉天福村東興路 7 之 5 號</p>
+          <!-- ③ 星寶蔥體驗農場 -->
+          <article id="stop-3" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">3</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：翠綠三星蔥一把＋金黃蔥油餅＋可愛梅花鹿 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#F2F8EF] to-[#E3F0DF] border border-sage/25 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
-                <!-- 翠綠三星蔥一把 -->
-                <g transform="translate(22, 14) rotate(-15 30 30)">
-                  <path d="M12 52 L38 8" stroke="#5E8C6A" stroke-width="5" stroke-linecap="round" />
-                  <path d="M18 54 L46 12" stroke="#74A57F" stroke-width="5" stroke-linecap="round" />
-                  <path d="M24 56 L52 18" stroke="#5E8C6A" stroke-width="5" stroke-linecap="round" />
-                  <!-- 蔥白 -->
-                  <path d="M10 54 L20 38" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round" />
-                  <path d="M16 56 L26 40" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round" />
-                  <path d="M22 58 L32 42" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round" />
-                  <!-- 綁帶 -->
-                  <line x1="16" y1="36" x2="34" y2="44" stroke="#D96B52" stroke-width="3" stroke-linecap="round" />
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">14:30–16:00</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">每 30 分開課</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">星寶蔥體驗農場 DIY</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣三星鄉東興路 7 之 5 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：三星蔥＋蔥派＋梅花鹿 -->
+            <div class="my-3 rounded-2xl bg-[#EEF6EC] border border-[#D8E8D5] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 三星蔥 -->
+                <g transform="translate(26, 12)">
+                  <path d="M12,55 L26,12" stroke="#4E7D5B" stroke-width="5" stroke-linecap="round" />
+                  <path d="M18,56 L36,16" stroke="#629B70" stroke-width="5" stroke-linecap="round" />
+                  <path d="M12,55 L16,42" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M18,56 L23,44" stroke="#FFFDF8" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M8,52 L24,52" stroke="#D66541" stroke-width="2" />
                 </g>
-                <!-- 金黃蔥油餅 -->
-                <g transform="translate(96, 36)">
-                  <ellipse cx="32" cy="24" rx="28" ry="15" fill="#F2C879" stroke="#3D2E22" stroke-width="1.6" />
-                  <path d="M12 24 L52 24 M32 10 L32 38" stroke="#C98A3E" stroke-width="1.2" stroke-dasharray="3 3" />
-                  <!-- 蔥花點點 -->
-                  <circle cx="22" cy="19" r="2.2" fill="#5E8C6A" />
-                  <circle cx="40" cy="20" r="2.2" fill="#5E8C6A" />
-                  <circle cx="26" cy="29" r="2.2" fill="#5E8C6A" />
-                  <circle cx="42" cy="28" r="2" fill="#5E8C6A" />
+                <!-- 蔥油餅盤 -->
+                <g transform="translate(76, 36)">
+                  <ellipse cx="28" cy="24" rx="26" ry="12" fill="#FFFDF8" stroke="#4A3525" stroke-width="1.8" />
+                  <ellipse cx="28" cy="21" rx="19" ry="8" fill="#E9B95B" stroke="#4A3525" stroke-width="1.6" />
+                  <circle cx="22" cy="20" r="2" fill="#4E7D5B" />
+                  <circle cx="32" cy="22" r="2" fill="#4E7D5B" />
+                  <circle cx="27" cy="18" r="1.8" fill="#4E7D5B" />
                 </g>
-                <!-- 可愛梅花鹿 -->
-                <g transform="translate(178, 12)">
-                  <!-- 身體與四肢 -->
-                  <line x1="16" y1="50" x2="14" y2="66" stroke="#3D2E22" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="24" y1="50" x2="24" y2="66" stroke="#3D2E22" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="42" y1="50" x2="40" y2="66" stroke="#3D2E22" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="48" y1="50" x2="50" y2="66" stroke="#3D2E22" stroke-width="2.2" stroke-linecap="round" />
-                  <ellipse cx="32" cy="44" rx="20" ry="11" fill="#D59A62" stroke="#3D2E22" stroke-width="1.6" />
-                  <!-- 梅花白點 -->
-                  <circle cx="28" cy="42" r="2" fill="#FFFDF8" />
-                  <circle cx="36" cy="40" r="2" fill="#FFFDF8" />
-                  <circle cx="40" cy="46" r="1.8" fill="#FFFDF8" />
-                  <!-- 脖子與頭 -->
-                  <path d="M16 40 L16 20 L24 20 L24 38 Z" fill="#D59A62" stroke="#3D2E22" stroke-width="1.6" />
-                  <ellipse cx="17" cy="18" rx="9" ry="7" fill="#D59A62" stroke="#3D2E22" stroke-width="1.6" />
-                  <!-- 鹿角 -->
-                  <path d="M15 11 L12 3 M12 6 L8 5" stroke="#7A5230" stroke-width="1.8" stroke-linecap="round" />
-                  <path d="M21 11 L24 3 M24 6 L28 5" stroke="#7A5230" stroke-width="1.8" stroke-linecap="round" />
-                  <!-- 眼睛與鼻子 -->
-                  <circle cx="14" cy="17" r="1.3" fill="#3D2E22" />
-                  <circle cx="9" cy="19" r="1.5" fill="#3D2E22" />
+                <!-- 可愛小梅花鹿 -->
+                <g transform="translate(148, 16)">
+                  <ellipse cx="22" cy="36" rx="14" ry="9" fill="#C98A54" stroke="#4A3525" stroke-width="1.8" />
+                  <rect x="12" y="42" width="3.5" height="14" rx="1.5" fill="#B87A45" stroke="#4A3525" stroke-width="1.3" />
+                  <rect x="28" y="42" width="3.5" height="14" rx="1.5" fill="#B87A45" stroke="#4A3525" stroke-width="1.3" />
+                  <path d="M12,30 L10,16" stroke="#C98A54" stroke-width="7" stroke-linecap="round" />
+                  <ellipse cx="10" cy="14" rx="7" ry="5.5" fill="#C98A54" stroke="#4A3525" stroke-width="1.8" />
+                  <circle cx="8" cy="13" r="1.3" fill="#4A3525" />
+                  <path d="M11,8 L14,2 M14,5 L17,3" stroke="#4A3525" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="20" cy="34" r="1.8" fill="#FFFDF8" />
+                  <circle cx="26" cy="36" r="1.8" fill="#FFFDF8" />
                 </g>
               </svg>
             </div>
@@ -604,118 +570,89 @@
               <strong class="text-sage">🦌 親子與長輩亮點：</strong> 每 <strong>30 分鐘開課</strong> 不怕塞車遲到！現場有<strong>冷氣咖啡廳</strong>供長輩休息，小朋友可體驗拔蔥、做餅，還能餵<strong>梅花鹿與迷你驢</strong>。
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-3">
-              <a href="tel:039891048" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>📞</span> 撥打電話
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=星寶蔥體驗農場+宜蘭縣三星鄉東興路7之5號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>🧭</span> 地圖導航
-              </a>
-            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=星寶蔥體驗農場+宜蘭縣三星鄉東興路7之5號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
+            </a>
           </article>
 
-          <!-- ④ 【新增】何家三星蔥餡餅 -->
-          <article id="stop-4" class="relative paper-card rounded-2xl p-3.5 sm:p-4 border-terracotta/50">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">4</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">16:00–16:30</span>
-              <span class="text-[11px] font-bold text-sage bg-sage-pale px-2 py-0.5 rounded-full whitespace-nowrap">營業 11:00–17:00</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">何家三星蔥餡餅</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 宜蘭縣三星鄉天山村三星路八段 2 號</p>
+          <!-- ④ 何家三星蔥餡餅 -->
+          <article id="stop-4" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">4</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：金黃酥脆爆蔥餡餅與熱氣 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#FFF8EC] to-[#F9EBD4] border border-gold-dark/30 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">16:00–16:30</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold-pale text-gold-dark font-bold text-[11px] whitespace-nowrap">現煎人氣點心</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">何家三星蔥餡餅</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣三星鄉三星路八段 2 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：爆蔥餡餅 -->
+            <div class="my-3 rounded-2xl bg-[#FDF4E6] border border-[#F0DEC2] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 紙袋 -->
+                <path d="M72,38 L148,38 L140,74 L80,74 Z" fill="#F4E3C3" stroke="#4A3525" stroke-width="2" />
+                <!-- 金黃酥脆餡餅 -->
+                <ellipse cx="110" cy="36" rx="34" ry="20" fill="#E8A94B" stroke="#4A3525" stroke-width="2.2" />
+                <ellipse cx="110" cy="34" rx="27" ry="14" fill="#F2BE63" />
+                <!-- 爆出蔥花 -->
+                <circle cx="96" cy="32" r="4" fill="#4E7D5B" stroke="#4A3525" stroke-width="1" />
+                <circle cx="106" cy="29" r="4.5" fill="#629B70" stroke="#4A3525" stroke-width="1" />
+                <circle cx="117" cy="31" r="4" fill="#4E7D5B" stroke="#4A3525" stroke-width="1" />
+                <circle cx="124" cy="35" r="3.5" fill="#629B70" stroke="#4A3525" stroke-width="1" />
                 <!-- 熱氣 -->
-                <path d="M108 18 Q104 10 108 4" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <path d="M128 16 Q124 8 128 2" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <path d="M148 18 Q144 10 148 4" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <!-- 紙袋與第一顆金黃餡餅 -->
-                <g transform="translate(52, 22)">
-                  <path d="M14 26 L56 26 L52 56 L18 56 Z" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.6" stroke-linejoin="round" />
-                  <ellipse cx="35" cy="24" rx="22" ry="13" fill="#E69B45" stroke="#3D2E22" stroke-width="1.8" />
-                  <ellipse cx="35" cy="22" rx="16" ry="8" fill="#F2B863" />
-                  <!-- 焦香微點 -->
-                  <circle cx="28" cy="21" r="1.5" fill="#B56522" />
-                  <circle cx="41" cy="23" r="1.8" fill="#B56522" />
-                </g>
-                <!-- 咬開爆滿三星蔥的餡餅 -->
-                <g transform="translate(124, 24)">
-                  <ellipse cx="38" cy="30" rx="30" ry="18" fill="#E69B45" stroke="#3D2E22" stroke-width="1.8" />
-                  <!-- 爆出來的翠綠三星蔥餡 -->
-                  <path d="M14 28 Q38 14 62 28 Q38 40 14 28 Z" fill="#4A7C59" stroke="#3D2E22" stroke-width="1.4" />
-                  <circle cx="28" cy="26" r="3" fill="#7BA687" />
-                  <circle cx="38" cy="24" r="3.5" fill="#8AB17D" />
-                  <circle cx="48" cy="27" r="3" fill="#7BA687" />
-                  <circle cx="34" cy="31" r="2.5" fill="#FFFDF8" />
-                  <circle cx="44" cy="31" r="2.2" fill="#FFFDF8" />
-                </g>
+                <path d="M98,14 Q95,9 98,4" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
+                <path d="M122,14 Q119,9 122,4" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
               </svg>
             </div>
 
             <!-- 貼心提醒 -->
             <div class="rounded-xl bg-terracotta-pale/70 border border-terracotta/30 p-2.5 text-xs text-coffee leading-relaxed space-y-1">
-              <div><strong class="text-terracotta">📞 必看提醒：</strong> 現點現煎爆滿三星蔥，強烈建議<strong>先撥電話預約免久等</strong>！</div>
+              <div><strong class="text-terracotta">📞 必看提醒：</strong> 現點現煎爆滿三星蔥，強烈建議<strong>先撥電話預約（0933-292-584）</strong>免久等！</div>
               <div><strong class="text-sage">🅿️ 停車建議：</strong> 店在轉角不好停，建議停<strong>對面廟宇空地</strong>避免擋道。</div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-3">
-              <a href="tel:0933292584" class="min-h-[44px] px-2 flex items-center justify-center gap-1 rounded-xl bg-sage text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>📞</span> 電話預約
-              </a>
-              <a href="https://maps.app.goo.gl/YYkPAzvUwziNEtcD7" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 flex items-center justify-center gap-1 rounded-xl bg-terracotta text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>🧭</span> 地圖導航
-              </a>
-            </div>
+            <a href="https://maps.app.goo.gl/YYkPAzvUwziNEtcD7" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
+            </a>
           </article>
 
           <!-- ⑤ 帥王溫泉大飯店 -->
-          <article id="stop-5" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">5</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">17:15–18:00</span>
-              <span class="text-[11px] text-coffee-muted whitespace-nowrap">車程約 35～45 分</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">帥王溫泉大飯店 入住與泡湯</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 宜蘭縣礁溪鄉玉石村公園路 1 號（15:00 入住 / 隔日 12:00 退房）</p>
+          <article id="stop-5" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">5</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：溫泉大飯店建築＋冒煙露天湯池 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#FFF9F0] to-[#EEF5F0] border border-sage/25 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">17:00 入住</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">15:00 後可入住</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">帥王溫泉大飯店</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣礁溪鄉公園路 1 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：溫泉飯店與露天湯池 -->
+            <div class="my-3 rounded-2xl bg-[#EDF5F9] border border-[#D4E6F0] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 飯店建築 -->
+                <rect x="44" y="20" width="82" height="52" rx="4" fill="#F9EFE0" stroke="#4A3525" stroke-width="2" />
+                <rect x="64" y="8" width="42" height="14" rx="3" fill="#D66541" stroke="#4A3525" stroke-width="1.8" />
+                <text x="85" y="19" text-anchor="middle" font-size="10" fill="#FFFDF8" font-weight="900">♨</text>
+                <!-- 窗戶 -->
+                <rect x="52" y="28" width="12" height="10" rx="1.5" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.3" />
+                <rect x="70" y="28" width="12" height="10" rx="1.5" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.3" />
+                <rect x="88" y="28" width="12" height="10" rx="1.5" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.3" />
+                <rect x="106" y="28" width="12" height="10" rx="1.5" fill="#B5D8EB" stroke="#4A3525" stroke-width="1.3" />
+                <rect x="76" y="52" width="18" height="20" fill="#C98A54" stroke="#4A3525" stroke-width="1.6" />
+                <!-- 露天溫泉池 -->
+                <ellipse cx="164" cy="60" rx="34" ry="13" fill="#9BD2EC" stroke="#4A3525" stroke-width="2" />
+                <circle cx="136" cy="54" r="6" fill="#C4B7A6" stroke="#4A3525" stroke-width="1.5" />
+                <circle cx="190" cy="55" r="7" fill="#B5A695" stroke="#4A3525" stroke-width="1.5" />
                 <!-- 溫泉熱氣 -->
-                <path d="M116 14 Q112 7 116 2" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <path d="M128 12 Q124 5 128 0" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <path d="M140 14 Q136 7 140 2" fill="none" stroke="#C5B4A0" stroke-width="2" stroke-linecap="round" />
-                <!-- 飯店主體 -->
-                <g transform="translate(46, 18)">
-                  <rect x="0" y="14" width="110" height="50" rx="4" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.8" />
-                  <!-- 招牌屋頂與溫泉標誌 -->
-                  <rect x="28" y="0" width="54" height="16" rx="3" fill="#D96B43" stroke="#3D2E22" stroke-width="1.6" />
-                  <path d="M46 11 Q55 14 64 11" fill="none" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round" />
-                  <path d="M49 4 Q48 7 49 9 M55 3 Q54 6 55 9 M61 4 Q60 7 61 9" fill="none" stroke="#FFFDF8" stroke-width="1.4" stroke-linecap="round" />
-                  <!-- 窗戶 -->
-                  <rect x="10" y="22" width="14" height="10" rx="1.5" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="30" y="22" width="14" height="10" rx="1.5" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="66" y="22" width="14" height="10" rx="1.5" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="86" y="22" width="14" height="10" rx="1.5" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="10" y="38" width="14" height="10" rx="1.5" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="86" y="38" width="14" height="10" rx="1.5" fill="#BCE0F0" stroke="#3D2E22" stroke-width="1.2" />
-                  <!-- 入口大門 -->
-                  <rect x="44" y="42" width="22" height="22" rx="2" fill="#E6B655" stroke="#3D2E22" stroke-width="1.5" />
-                  <line x1="55" y1="42" x2="55" y2="64" stroke="#3D2E22" stroke-width="1.2" />
-                </g>
-                <!-- 露天溫泉池與石頭 -->
-                <g transform="translate(164, 44)">
-                  <ellipse cx="38" cy="24" rx="34" ry="14" fill="#9FD6E8" stroke="#3D2E22" stroke-width="1.6" />
-                  <ellipse cx="38" cy="24" rx="26" ry="9" fill="#BCE8F5" />
-                  <!-- 池畔圓石 -->
-                  <ellipse cx="10" cy="18" rx="8" ry="6" fill="#B8B2A6" stroke="#3D2E22" stroke-width="1.4" />
-                  <ellipse cx="66" cy="22" rx="9" ry="6" fill="#A6A094" stroke="#3D2E22" stroke-width="1.4" />
-                  <ellipse cx="22" cy="34" rx="7" ry="4.5" fill="#C7C1B5" stroke="#3D2E22" stroke-width="1.3" />
-                  <!-- 湯池小熱氣 -->
-                  <path d="M32 10 Q30 4 33 0 M44 10 Q42 4 45 0" fill="none" stroke="#9BB5C0" stroke-width="1.6" stroke-linecap="round" />
-                </g>
+                <path d="M154,44 Q150,36 154,28" fill="none" stroke="#8FB2C9" stroke-width="2" stroke-linecap="round" />
+                <path d="M168,42 Q164,34 168,26" fill="none" stroke="#8FB2C9" stroke-width="2" stroke-linecap="round" />
               </svg>
             </div>
 
@@ -724,160 +661,128 @@
               <strong class="text-sage">♨️ 放鬆時光：</strong> 飯店附免費停車場與溫泉湯池，入住後讓長輩與小朋友好好泡湯紓壓；晚餐可步行至<strong>礁溪市區或湯圍溝周邊</strong>輕鬆享用。
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-3">
-              <a href="tel:039874591" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>📞</span> 撥打電話
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=帥王溫泉大飯店+宜蘭縣礁溪鄉公園路1號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>🧭</span> 地圖導航
-              </a>
-            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=帥王溫泉大飯店+宜蘭縣礁溪鄉公園路1號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
+            </a>
           </article>
         </div>
       </section>
 
-      <!-- =========================================================
-           分頁三：Day 2 (1/2) (tab-day2)
-      ========================================================== -->
-      <section id="tab-day2" class="tab-pane space-y-4">
-        <div class="flex items-center justify-between px-1">
-          <div>
-            <span class="text-xs font-bold text-terracotta bg-terracotta-pale px-2.5 py-0.5 rounded-full">DAY 2 ‧ 2027/1/2 (六)</span>
-            <h2 class="text-lg font-bold text-coffee mt-1">礁溪採買 ‧ 蘇澳烤雞 ‧ 南方澳祈福</h2>
-          </div>
+      <!-- ====================================================
+           分頁三：Day 2 (1月2日 週六)
+           ==================================================== -->
+      <section id="tab-day2" class="tab-pane hidden space-y-4">
+        <!-- Day 2 頂部標題橫幅 -->
+        <div class="rounded-3xl bg-gradient-to-r from-[#DCECD9] to-[#C8E0C5] border border-sage/30 p-4 shadow-sm">
+          <div class="text-xs font-black text-sage tracking-wider">DAY 2 ・ 2027/01/02 (週六)</div>
+          <h2 class="text-lg font-black text-coffee mt-0.5">伴手禮 ➔ 甕缸雞 ➔ 鯖魚 ➔ 金媽祖</h2>
+          <p class="text-xs text-coffee-light mt-1">15:00–15:30 走高乘載車道上蘇澳交流道，順暢回家！</p>
         </div>
 
-        <!-- 飯店悠閒時光卡 -->
-        <div class="paper-card rounded-2xl p-3.5 bg-gradient-to-r from-[#FFFDF8] to-[#FDF6E2] flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gold/40 flex items-center justify-center text-2xl shrink-0">🌅</div>
-          <div>
-            <div class="font-bold text-sm text-coffee">上午：早餐 ➔ 礁溪採買 ➔ 退房南下</div>
-            <p class="text-xs text-coffee-muted mt-0.5 leading-relaxed">
-              吃完飯店早餐後，可把車留在飯店步行採買伴手禮，整理行李後於 <strong>10:30～10:45 退房出發</strong> 南下蘇澳吃甕缸雞。
-            </p>
-          </div>
-        </div>
+        <!-- 時間軸行程卡片列表 -->
+        <div class="relative timeline-track space-y-4 pl-9">
 
-        <!-- 虛線公路時間軸 -->
-        <div class="road-timeline space-y-5 pl-9">
+          <!-- ⑥ 礁溪伴手禮採買（義珍香＆奕順軒） -->
+          <article id="stop-6" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-sage text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">6</span>
 
-          <!-- ⑥ 【新增】礁溪伴手禮採買：義珍香烘焙坊 ＆ 奕順軒 -->
-          <article id="stop-6" class="relative paper-card rounded-2xl p-3.5 sm:p-4 border-terracotta/50">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">6</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">09:00–10:30</span>
-              <span class="text-[11px] text-coffee-muted whitespace-nowrap">礁溪名產雙店採買</span>
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">09:00–10:30</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold-pale text-gold-dark font-bold text-[11px] whitespace-nowrap">雙名店順買</span>
             </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">礁溪伴手禮：義珍香 ＆ 奕順軒</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">🛍️ 建議順序：09:00 先逛義珍香 ➔ 09:30 再去奕順軒</p>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：奶凍捲蛋糕、可愛麵包吐司與伴手禮提袋 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#FFF9F2] to-[#F7EAE0] border border-gold-dark/30 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
-                <!-- 可愛鮮奶吐司 -->
-                <g transform="translate(24, 24)">
-                  <path d="M10 18 C4 10 14 2 28 2 C42 2 52 10 46 18 L46 48 C46 51 43 53 40 53 L16 53 C13 53 10 51 10 48 Z" fill="#E6A965" stroke="#3D2E22" stroke-width="1.7" />
-                  <path d="M14 20 C10 14 17 7 28 7 C39 7 46 14 42 20 L42 46 L14 46 Z" fill="#FFFDF8" />
-                  <!-- 微笑表情 -->
-                  <circle cx="23" cy="28" r="1.5" fill="#3D2E22" />
-                  <circle cx="33" cy="28" r="1.5" fill="#3D2E22" />
-                  <path d="M25 32 Q28 35 31 32" fill="none" stroke="#3D2E22" stroke-width="1.3" stroke-linecap="round" />
+            <h3 class="text-lg font-black text-coffee leading-snug">礁溪伴手禮採買</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣礁溪鄉礁溪路五段（距飯店約 3 分鐘）</span>
+            </p>
+
+            <!-- 可愛手繪插圖：奶凍捲＋吐司＋提袋 -->
+            <div class="my-3 rounded-2xl bg-[#FDF5E7] border border-[#EFE0C4] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 鮮奶吐司 -->
+                <g transform="translate(30, 22)">
+                  <path d="M8,16 Q4,6 16,4 Q26,2 34,6 Q44,6 40,16 L40,46 L8,46 Z" fill="#F8E2B4" stroke="#4A3525" stroke-width="2" />
+                  <path d="M13,18 L35,18 L35,41 L13,41 Z" fill="#FFFDF8" />
                 </g>
-                <!-- 招牌奶凍捲蛋糕 -->
-                <g transform="translate(92, 30)">
-                  <ellipse cx="34" cy="34" rx="30" ry="10" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.5" />
-                  <!-- 蛋糕捲本體 -->
-                  <rect x="14" y="10" width="38" height="24" rx="8" fill="#F2C879" stroke="#3D2E22" stroke-width="1.7" />
-                  <circle cx="20" cy="22" r="12" fill="#FFF5E1" stroke="#3D2E22" stroke-width="1.7" />
-                  <!-- 中間白白嫩嫩奶凍 -->
-                  <circle cx="20" cy="22" r="6.5" fill="#FFFFFF" stroke="#E8DEC8" stroke-width="1.2" />
-                  <!-- 草莓點綴 -->
-                  <circle cx="20" cy="22" r="2.2" fill="#D96B43" />
+                <!-- 奶凍捲 -->
+                <g transform="translate(86, 30)">
+                  <ellipse cx="26" cy="22" rx="22" ry="16" fill="#E8B772" stroke="#4A3525" stroke-width="2" />
+                  <ellipse cx="26" cy="22" rx="14" ry="10" fill="#FFFDF8" stroke="#4A3525" stroke-width="1.5" />
+                  <rect x="20" y="17" width="12" height="10" rx="2" fill="#FDE6A8" stroke="#D5982B" stroke-width="1.2" />
                 </g>
                 <!-- 伴手禮提袋 -->
-                <g transform="translate(178, 16)">
-                  <path d="M18 18 C18 6 38 6 38 18" fill="none" stroke="#3D2E22" stroke-width="2" stroke-linecap="round" />
-                  <rect x="8" y="18" width="40" height="44" rx="5" fill="#D96B43" stroke="#3D2E22" stroke-width="1.7" />
-                  <rect x="14" y="28" width="28" height="16" rx="3" fill="#FFFDF8" />
-                  <path d="M22 36 L34 36" stroke="#4A7C59" stroke-width="2.5" stroke-linecap="round" />
+                <g transform="translate(148, 18)">
+                  <path d="M12,18 Q20,4 28,18" fill="none" stroke="#4A3525" stroke-width="2" />
+                  <rect x="6" y="18" width="28" height="34" rx="4" fill="#D66541" stroke="#4A3525" stroke-width="2" />
+                  <circle cx="20" cy="35" r="5" fill="#F6CA70" />
                 </g>
               </svg>
             </div>
 
-            <!-- 兩間店獨立資訊區塊 -->
-            <div class="space-y-2.5 mt-2">
-              <!-- 義珍香烘焙坊 -->
-              <div class="rounded-xl bg-cream border border-borderwarm p-3">
-                <div class="flex items-center justify-between gap-1">
-                  <div class="font-bold text-sm text-coffee">🍞 義珍香烘焙坊（礁溪直營店）</div>
-                  <span class="text-[11px] font-bold text-sage bg-sage-pale px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">09:00–20:30</span>
-                </div>
-                <div class="text-xs text-coffee-muted mt-1">📍 宜蘭縣礁溪鄉大忠村礁溪路四段 161 號</div>
-                <div class="text-xs text-coffee mt-1">✨ <strong>招牌：</strong>爆漿饅頭、鮮奶吐司、芋頭菠蘿吐司</div>
-                <a href="https://maps.app.goo.gl/6Xj2bc5feApi18y27" target="_blank" rel="noopener noreferrer" class="mt-2.5 min-h-[40px] w-full flex items-center justify-center gap-1.5 rounded-lg bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                  <span>🧭</span> 地圖導航
-                </a>
-              </div>
-
-              <!-- 奕順軒 -->
-              <div class="rounded-xl bg-cream border border-borderwarm p-3">
-                <div class="flex items-center justify-between gap-1">
-                  <div class="font-bold text-sm text-coffee">🍰 奕順軒（礁溪店）</div>
-                  <span class="text-[11px] font-bold text-sage bg-sage-pale px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">09:30–21:30</span>
-                </div>
-                <div class="text-xs text-coffee-muted mt-1">📍 宜蘭縣礁溪鄉德陽村礁溪路五段 96 號</div>
-                <div class="text-xs text-coffee mt-1">✨ <strong>招牌：</strong>奶凍捲、桂圓蛋糕、台式馬卡龍</div>
-                <a href="https://maps.app.goo.gl/JEF19n6ySjmEpX898" target="_blank" rel="noopener noreferrer" class="mt-2.5 min-h-[40px] w-full flex items-center justify-center gap-1.5 rounded-lg bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                  <span>🧭</span> 地圖導航
-                </a>
-              </div>
+            <div class="rounded-xl bg-terracotta-pale/70 border border-terracotta/25 p-2.5 text-xs text-coffee leading-relaxed space-y-1">
+              <div><strong class="text-terracotta">🛍️ 順遊攻略：</strong> <strong>09:00</strong> 先買義珍香，<strong>09:30</strong> 再逛奕順軒；記得帶<strong>保冷袋</strong>放奶凍捲！</div>
+              <div><strong class="text-sage">🅿️ 臨停注意：</strong> 礁溪路五段有科技執法，請停收費停車場或派人下車採買。</div>
             </div>
 
-            <!-- 貼心提醒 -->
-            <div class="mt-3 rounded-xl bg-terracotta-pale/70 border border-terracotta/30 p-2.5 text-xs text-coffee leading-relaxed space-y-1">
-              <div><strong class="text-terracotta">🚨 科技執法嚴禁臨停：</strong> 奕順軒門口與周邊道路有科技執法，建議<strong>把車留在飯店</strong>或停附近付費停車場步行前往！</div>
-              <div><strong class="text-sage">🧊 保冷提醒：</strong> 買奶凍捲記得帶<strong>保冷袋</strong>（現場亦可加購）。</div>
+            <!-- 雙店獨立導航子卡片（無電話色塊，版面乾淨） -->
+            <div class="mt-3 space-y-2.5">
+              <div class="rounded-2xl bg-cream border border-[#E6DAC8] p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-black text-sm text-coffee">🍞 義珍香烘焙坊（礁溪店）</div>
+                  <span class="px-2 py-0.5 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">09:00 營業</span>
+                </div>
+                <p class="text-xs text-coffee-light">必買：爆漿饅頭、鮮奶吐司、牛奶派</p>
+                <a href="https://maps.app.goo.gl/6Xj2bc5feApi18y27" target="_blank" rel="noopener noreferrer" class="min-h-[40px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                  <span>🧭</span> 地圖導航
+                </a>
+              </div>
+
+              <div class="rounded-2xl bg-cream border border-[#E6DAC8] p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-black text-sm text-coffee">🍰 奕順軒（礁溪店）</div>
+                  <span class="px-2 py-0.5 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">09:30 營業</span>
+                </div>
+                <p class="text-xs text-coffee-light">必買：招牌奶凍捲、三星蔥麵包、宜蘭餅</p>
+                <a href="https://maps.app.goo.gl/JEF19n6ySjmEpX898" target="_blank" rel="noopener noreferrer" class="min-h-[40px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-xs whitespace-nowrap shadow-sm active:scale-95 transition">
+                  <span>🧭</span> 地圖導航
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- ⑦ 番割田甕缸雞 -->
-          <article id="stop-7" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">7</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">11:30–13:00</span>
-              <span class="text-[11px] font-bold text-sage bg-sage-pale px-2 py-0.5 rounded-full whitespace-nowrap">週六 11:00–15:00</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">番割田甕缸雞</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 宜蘭縣蘇澳鎮海山西路 309 號</p>
+          <article id="stop-7" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-sage text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">7</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：金黃脆皮烤全雞＋冒煙陶土甕缸與柴火 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#FFF8EE] to-[#F9EBD7] border border-gold-dark/25 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
-                <!-- 餐盤與金黃烤全雞 -->
-                <g transform="translate(30, 26)">
-                  <ellipse cx="48" cy="40" rx="44" ry="12" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.6" />
-                  <!-- 烤雞身體 -->
-                  <path d="M18 36 C18 14 42 8 60 14 C74 18 80 30 74 38 C64 44 26 44 18 36 Z" fill="#D97B34" stroke="#3D2E22" stroke-width="1.8" />
-                  <!-- 雞腿 -->
-                  <ellipse cx="32" cy="34" rx="14" ry="8" fill="#C96A24" stroke="#3D2E22" stroke-width="1.5" />
-                  <path d="M18 36 L10 40" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" />
-                  <path d="M18 36 L10 40" stroke="#3D2E22" stroke-width="1.2" stroke-linecap="round" />
-                  <!-- 焦香高光 -->
-                  <path d="M40 18 Q52 16 60 22" fill="none" stroke="#F5D58E" stroke-width="2.5" stroke-linecap="round" />
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">11:30–13:00</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">週六 11:00–15:00</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">番割田甕缸雞</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣蘇澳鎮海山西路 309 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：甕缸雞與烤雞甕 -->
+            <div class="my-3 rounded-2xl bg-[#FDF2E6] border border-[#F0D9C0] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 烤雞盤 -->
+                <g transform="translate(26, 26)">
+                  <ellipse cx="36" cy="36" rx="34" ry="11" fill="#FFFDF8" stroke="#4A3525" stroke-width="1.8" />
+                  <ellipse cx="36" cy="27" rx="22" ry="14" fill="#C97034" stroke="#4A3525" stroke-width="2" />
+                  <ellipse cx="48" cy="31" rx="8" ry="5" fill="#B55C26" stroke="#4A3525" stroke-width="1.5" />
+                  <path d="M54,32 L61,34" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" />
                 </g>
-                <!-- 陶土甕缸與柴火 -->
-                <g transform="translate(158, 16)">
-                  <!-- 煙霧 -->
-                  <path d="M28 6 Q24 -2 30 -6" fill="none" stroke="#B8A99A" stroke-width="2" stroke-linecap="round" />
-                  <path d="M38 4 Q35 -4 41 -8" fill="none" stroke="#B8A99A" stroke-width="2" stroke-linecap="round" />
-                  <!-- 甕缸 -->
-                  <path d="M16 14 L48 14 C56 26 56 44 48 56 L16 56 C8 44 8 26 16 14 Z" fill="#A66B47" stroke="#3D2E22" stroke-width="1.8" />
-                  <ellipse cx="32" cy="14" rx="16" ry="5" fill="#7D4C2F" stroke="#3D2E22" stroke-width="1.6" />
-                  <!-- 柴火與火焰 -->
-                  <line x1="8" y1="62" x2="56" y2="56" stroke="#6E4427" stroke-width="4.5" stroke-linecap="round" />
-                  <line x1="12" y1="56" x2="54" y2="63" stroke="#8C5835" stroke-width="4.5" stroke-linecap="round" />
-                  <path d="M26 58 Q32 42 38 58 Q32 62 26 58 Z" fill="#F27935" stroke="#3D2E22" stroke-width="1.2" />
-                  <path d="M29 58 Q32 49 35 58 Z" fill="#F5D58E" />
+                <!-- 柴火甕缸 -->
+                <g transform="translate(128, 12)">
+                  <path d="M20,12 Q18,6 20,2" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
+                  <path d="M32,12 Q30,6 32,2" fill="none" stroke="#B8A38E" stroke-width="2" stroke-linecap="round" />
+                  <path d="M12,20 L40,20 Q48,40 40,56 L12,56 Q4,40 12,20 Z" fill="#8C583A" stroke="#4A3525" stroke-width="2" />
+                  <ellipse cx="26" cy="20" rx="14" ry="4" fill="#593522" stroke="#4A3525" stroke-width="1.8" />
+                  <!-- 底部柴火 -->
+                  <path d="M10,60 L42,54 M10,54 L42,60" stroke="#7A4C2C" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M26,46 Q32,54 26,60 Q20,54 26,46 Z" fill="#F29B38" />
                 </g>
               </svg>
             </div>
@@ -887,56 +792,42 @@
               <strong class="text-sage">♿ 友善提示：</strong> 附寬敞停車場與乾淨廁所，距蘇澳交流道近，建議 <strong>11:30 前抵達</strong>避開尖峰候位。
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-3">
-              <a href="tel:039909338" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>📞</span> 撥打電話
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=番割田甕缸雞+宜蘭縣蘇澳鎮海山西路309號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>🧭</span> 地圖導航
-              </a>
-            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=番割田甕缸雞+宜蘭縣蘇澳鎮海山西路309號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
+            </a>
           </article>
 
           <!-- ⑧ 大鯖魚夢工廠 -->
-          <article id="stop-8" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">8</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">13:15–14:15</span>
-              <span class="text-[11px] font-bold text-sage bg-sage-pale px-2 py-0.5 rounded-full whitespace-nowrap">營業 09:30–17:00</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">大鯖魚夢工廠</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 宜蘭縣蘇澳鎮大圳路 118 號</p>
+          <article id="stop-8" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-sage text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">8</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：可愛微笑藍鯖魚＋海港觀光工廠建築 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#EEF7FB] to-[#DCEEF6] border border-[#8AB8CE]/30 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
-                <!-- 可愛微笑藍鯖魚 -->
-                <g transform="translate(24, 18)">
-                  <!-- 尾巴 -->
-                  <path d="M18 32 L4 20 L8 32 L4 44 Z" fill="#5D92B8" stroke="#3D2E22" stroke-width="1.6" stroke-linejoin="round" />
-                  <!-- 魚身 -->
-                  <path d="M16 32 C26 10 66 8 82 28 C84 31 84 35 80 38 C64 52 26 50 16 32 Z" fill="#6DA4CC" stroke="#3D2E22" stroke-width="1.8" />
-                  <!-- 銀白魚肚 -->
-                  <path d="M22 36 C36 46 64 46 78 36 C64 40 38 40 22 36 Z" fill="#E6F2F8" />
-                  <!-- 鯖魚條紋 -->
-                  <path d="M36 18 L34 26 M46 16 L44 25 M56 17 L54 25" stroke="#3A6B8E" stroke-width="2" stroke-linecap="round" />
-                  <!-- 眼睛與微笑 -->
-                  <circle cx="68" cy="26" r="3" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.2" />
-                  <circle cx="69" cy="26" r="1.4" fill="#3D2E22" />
-                  <path d="M68 34 Q74 36 78 32" fill="none" stroke="#3D2E22" stroke-width="1.5" stroke-linecap="round" />
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">13:15–14:15</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage-pale text-sage font-bold text-[11px] whitespace-nowrap">營業 09:30–17:00</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">大鯖魚夢工廠</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣蘇澳鎮大圳路 118 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：藍鯖魚與觀光工廠 -->
+            <div class="my-3 rounded-2xl bg-[#EBF4FA] border border-[#D1E4F2] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 觀光工廠 -->
+                <g transform="translate(104, 18)">
+                  <rect x="44" y="0" width="8" height="20" fill="#D66541" stroke="#4A3525" stroke-width="1.6" />
+                  <path d="M4,24 L32,12 L60,24 L60,54 L4,54 Z" fill="#F9EFE0" stroke="#4A3525" stroke-width="2" />
+                  <rect x="14" y="34" width="12" height="10" rx="1.5" fill="#9BD2EC" stroke="#4A3525" stroke-width="1.4" />
+                  <rect x="36" y="34" width="12" height="20" fill="#5D93B8" stroke="#4A3525" stroke-width="1.5" />
                 </g>
-                <!-- 海港觀光工廠建築 -->
-                <g transform="translate(134, 16)">
-                  <!-- 煙囪 -->
-                  <rect x="74" y="4" width="10" height="22" fill="#E8DEC8" stroke="#3D2E22" stroke-width="1.5" />
-                  <circle cx="80" cy="-2" r="4" fill="#FFFFFF" opacity="0.8" />
-                  <!-- 廠房主體 -->
-                  <path d="M4 26 L38 14 L72 26 L72 60 L4 60 Z" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.8" stroke-linejoin="round" />
-                  <rect x="72" y="26" width="22" height="34" fill="#F2E9D8" stroke="#3D2E22" stroke-width="1.8" />
-                  <!-- 窗戶與大門 -->
-                  <rect x="14" y="34" width="12" height="10" fill="#9FD6E8" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="32" y="34" width="12" height="10" fill="#9FD6E8" stroke="#3D2E22" stroke-width="1.2" />
-                  <rect x="50" y="42" width="14" height="18" fill="#5D92B8" stroke="#3D2E22" stroke-width="1.4" />
+                <!-- 可愛大鯖魚 -->
+                <g transform="translate(30, 18)">
+                  <path d="M16,32 Q34,12 58,24 Q64,30 58,38 Q34,50 16,32 Z" fill="#6AA5CC" stroke="#4A3525" stroke-width="2" />
+                  <path d="M18,32 L4,20 L8,32 L4,44 Z" fill="#5D93B8" stroke="#4A3525" stroke-width="1.8" />
+                  <circle cx="48" cy="27" r="3.2" fill="#FFFDF8" stroke="#4A3525" stroke-width="1.2" />
+                  <circle cx="49" cy="27" r="1.4" fill="#4A3525" />
+                  <path d="M28,23 Q31,28 28,31 M36,21 Q39,26 36,29" fill="none" stroke="#366282" stroke-width="1.6" stroke-linecap="round" />
                 </g>
               </svg>
             </div>
@@ -946,56 +837,45 @@
               <strong class="text-sage">♿ 輪椅友善：</strong> 免門票好停車，<strong>館內有電梯</strong>對輪椅長輩超友善！有互動區與冷凍鯖魚伴手禮可逛。
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-3">
-              <a href="tel:039904111" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>📞</span> 撥打電話
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=大鯖魚夢工廠+宜蘭縣蘇澳鎮大圳路118號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>🧭</span> 地圖導航
-              </a>
-            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=大鯖魚夢工廠+宜蘭縣蘇澳鎮大圳路118號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
+            </a>
           </article>
 
           <!-- ⑨ 南方澳南天宮金媽祖 -->
-          <article id="stop-9" class="relative paper-card rounded-2xl p-3.5 sm:p-4">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-terracotta text-white font-black text-sm flex items-center justify-center border-2 border-card shadow-md z-10">9</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-terracotta bg-terracotta-pale px-2 py-0.5 rounded-full whitespace-nowrap">14:30–15:15</span>
-              <span class="text-[11px] text-coffee-muted whitespace-nowrap">參拜祈福賞港景</span>
-            </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">南方澳南天宮金媽祖</h3>
-            <p class="text-xs text-coffee-muted mt-0.5">📍 宜蘭縣蘇澳鎮江夏路 17 號</p>
+          <article id="stop-9" class="relative rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-3.5 transition">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-sage text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">9</span>
 
-            <!-- 專屬可愛手繪 SVG 小插圖：傳統廟宇飛簷＋金媽祖祥光意象＋漁港小船與海浪 -->
-            <div class="my-3 rounded-xl bg-gradient-to-b from-[#FFF9EB] to-[#E6F3F8] border border-gold-dark/30 p-2 flex justify-center">
-              <svg viewBox="0 0 260 88" class="w-full max-w-[260px] h-auto">
-                <!-- 傳統廟宇飛簷 -->
-                <g transform="translate(22, 16)">
-                  <path d="M4 26 Q42 8 80 26 L74 30 L10 30 Z" fill="#D96B52" stroke="#3D2E22" stroke-width="1.6" stroke-linejoin="round" />
-                  <path d="M14 18 Q42 4 70 18 Z" fill="#E6B655" stroke="#3D2E22" stroke-width="1.5" stroke-linejoin="round" />
-                  <rect x="14" y="30" width="56" height="28" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.6" />
-                  <line x1="24" y1="30" x2="24" y2="58" stroke="#D96B52" stroke-width="3" />
-                  <line x1="60" y1="30" x2="60" y2="58" stroke="#D96B52" stroke-width="3" />
-                  <rect x="34" y="40" width="16" height="18" fill="#B54935" stroke="#3D2E22" stroke-width="1.3" />
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta-pale text-terracotta font-extrabold text-[11px] whitespace-nowrap">14:20–15:00</span>
+              <span class="px-2.5 py-1 rounded-full bg-gold-pale text-gold-dark font-bold text-[11px] whitespace-nowrap">新年祈福賞港</span>
+            </div>
+
+            <h3 class="text-lg font-black text-coffee leading-snug">南方澳南天宮金媽祖</h3>
+            <p class="text-xs text-coffee-light mt-0.5 flex items-start gap-1">
+              <span class="shrink-0">📍</span><span>宜蘭縣蘇澳鎮江夏路 17 號</span>
+            </p>
+
+            <!-- 可愛手繪插圖：南天宮＋金媽祖＋南方澳漁港 -->
+            <div class="my-3 rounded-2xl bg-[#EEF5FA] border border-[#D4E4F0] p-2 flex justify-center">
+              <svg viewBox="0 0 220 82" class="w-48 h-auto" aria-hidden="true">
+                <!-- 廟宇 -->
+                <g transform="translate(36, 12)">
+                  <path d="M4,24 Q34,8 64,24 L56,28 L12,28 Z" fill="#D66541" stroke="#4A3525" stroke-width="1.8" />
+                  <rect x="14" y="28" width="40" height="22" fill="#F9EFE0" stroke="#4A3525" stroke-width="1.8" />
+                  <rect x="28" y="34" width="12" height="16" fill="#C94B38" stroke="#4A3525" stroke-width="1.5" />
                 </g>
-                <!-- 金媽祖祥光意象 -->
-                <g transform="translate(114, 8)">
-                  <circle cx="24" cy="24" r="18" fill="#FAE6B1" opacity="0.85" />
-                  <circle cx="24" cy="24" r="13" fill="#F5D58E" stroke="#E6B655" stroke-width="1.5" />
-                  <!-- 祥和意象剪影 -->
-                  <circle cx="24" cy="20" r="5" fill="#D99B26" />
-                  <path d="M15 36 C15 27 33 27 33 36 Z" fill="#D99B26" />
-                  <rect x="18" y="13" width="12" height="3" rx="1" fill="#B87A14" />
+                <!-- 金媽祖光環剪影 -->
+                <g transform="translate(128, 8)">
+                  <circle cx="22" cy="20" r="16" fill="#FDE6A8" opacity="0.85" />
+                  <circle cx="22" cy="18" r="7" fill="#E8B23A" stroke="#4A3525" stroke-width="1.5" />
+                  <path d="M12,38 Q22,24 32,38 Z" fill="#E8B23A" stroke="#4A3525" stroke-width="1.5" />
                 </g>
-                <!-- 漁港小船與海浪 -->
-                <g transform="translate(166, 36)">
-                  <!-- 漁船 -->
-                  <path d="M12 22 L62 22 L54 34 L18 34 Z" fill="#FFFDF8" stroke="#3D2E22" stroke-width="1.6" stroke-linejoin="round" />
-                  <rect x="28" y="12" width="18" height="10" rx="2" fill="#D96B52" stroke="#3D2E22" stroke-width="1.4" />
-                  <rect x="33" y="15" width="8" height="4" fill="#BCE0F0" />
-                  <!-- 海浪 -->
-                  <path d="M2 38 Q14 32 26 38 T50 38 T74 38" fill="none" stroke="#5D92B8" stroke-width="2.5" stroke-linecap="round" />
-                </g>
+                <!-- 漁港海面與小漁船 -->
+                <rect x="0" y="56" width="220" height="26" fill="#8BBCD9" />
+                <path d="M42,66 L76,66 L70,74 L48,74 Z" fill="#FFFDF8" stroke="#4A3525" stroke-width="1.5" />
+                <rect x="54" y="60" width="10" height="6" fill="#D66541" stroke="#4A3525" stroke-width="1.3" />
+                <path d="M136,68 L166,68 L161,75 L141,75 Z" fill="#FFFDF8" stroke="#4A3525" stroke-width="1.5" />
               </svg>
             </div>
 
@@ -1004,238 +884,237 @@
               <strong class="text-terracotta">🙏 祈福小確幸：</strong> 參拜全台聞名的<strong>純金媽祖與玉媽祖</strong>祈求新年平安，欣賞南方澳漁港風景；結束後於 <strong>15:00–15:30</strong> 走高乘載車道上蘇澳交流道北返。
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-3">
-              <a href="tel:039962726" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-sage text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>📞</span> 撥打電話
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=南方澳南天宮+宜蘭縣蘇澳鎮江夏路17號" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
-                <span>🧭</span> 地圖導航
-              </a>
-            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=南方澳南天宮+宜蘭縣蘇澳鎮江夏路17號" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm whitespace-nowrap shadow-sm active:scale-95 transition">
+              <span>🧭</span> 地圖導航
+            </a>
           </article>
 
           <!-- 🏠 快樂賦歸 -->
-          <article id="stop-home" class="relative paper-card rounded-2xl p-3.5 sm:p-4 bg-gradient-to-br from-[#FFFDF8] to-[#EDF4EE] border-sage/40">
-            <div class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-sage text-white font-bold text-sm flex items-center justify-center border-2 border-card shadow-md z-10">🏠</div>
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold text-sage bg-sage-pale px-2 py-0.5 rounded-full whitespace-nowrap">15:15–15:30 啟程北返</span>
+          <article class="relative rounded-3xl bg-sage-pale border border-sage/30 shadow-sm p-3.5">
+            <span class="absolute -left-9 top-4 w-8 h-8 rounded-full bg-gold-dark text-white font-black text-sm flex items-center justify-center shadow border-2 border-white z-10">🏠</span>
+            <div class="flex items-center justify-between gap-1.5 flex-wrap mb-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-white text-sage font-extrabold text-[11px] whitespace-nowrap">15:00–15:30 出發</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage text-white font-bold text-[11px] whitespace-nowrap">符合國5高乘載</span>
             </div>
-            <h3 class="text-lg font-bold text-coffee mt-1.5">快樂賦歸 ➔ 返回板橋</h3>
-            <p class="text-xs text-coffee mt-1 leading-relaxed">
-              由 <strong>蘇澳交流道</strong> 上國道5號，善用 <strong>6 人高乘載車道優勢</strong> 順暢北返新北市板橋區英士路，畫下完美句點！
+            <h3 class="text-base font-black text-coffee">快樂賦歸 ➔ 返回板橋溫暖的家</h3>
+            <p class="text-xs text-coffee-light mt-1 leading-relaxed">
+              6 人同行免擔心高乘載管制，直接從<strong>蘇澳交流道</strong>上國道 5 號北返新北市板橋區英士路，滿載溫泉回憶與宜蘭伴手禮平安到家！
             </p>
-            <a href="https://www.google.com/maps/search/?api=1&query=新北市板橋區英士路" target="_blank" rel="noopener noreferrer" class="mt-3 min-h-[44px] w-full flex items-center justify-center gap-1.5 rounded-xl bg-terracotta text-white font-bold text-sm shadow-sm active:scale-95 transition">
-              <span>🧭</span> 導航回板橋英士路
-            </a>
           </article>
         </div>
       </section>
 
-      <!-- =========================================================
-           分頁四：必帶清單 (tab-checklist)
-      ========================================================== -->
-      <section id="tab-checklist" class="tab-pane space-y-4">
-        <div class="paper-card rounded-2xl p-4">
-          <div class="flex items-center justify-between">
+      <!-- ====================================================
+           分頁四：必帶清單 (Checklist)
+           ==================================================== -->
+      <section id="tab-checklist" class="tab-pane hidden space-y-4">
+        <!-- 進度卡片 -->
+        <div class="rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-lg font-bold text-coffee">🎒 行前必帶清單</h2>
-              <p class="text-xs text-coffee-muted mt-0.5">勾選狀態會自動儲存在這支手機裡</p>
+              <h2 class="text-lg font-black text-coffee">🎒 行前必帶清單</h2>
+              <p class="text-xs text-coffee-light mt-0.5">勾選進度會自動保存在這支手機裡</p>
             </div>
-            <button onclick="openModal('resetModal')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-terracotta-pale text-terracotta font-bold text-xs active:scale-95 transition">
-              重置勾選
+            <button type="button" onclick="openResetModal()" class="px-3 py-1.5 rounded-xl bg-cream border border-[#E2D4C0] text-xs font-bold text-coffee-light active:scale-95 transition whitespace-nowrap">
+              重設勾選
             </button>
           </div>
 
-          <!-- 完成進度條 -->
-          <div class="mt-3.5">
-            <div class="flex justify-between text-xs font-bold text-coffee mb-1">
-              <span>準備進度</span>
-              <span id="progressText" class="text-sage">0 / 0 (0%)</span>
+          <!-- 進度條 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-sage">準備進度</span>
+              <span id="checklist-progress-text" class="text-coffee">0 / 0</span>
             </div>
-            <div class="w-full h-3 bg-borderwarm/60 rounded-full overflow-hidden">
-              <div id="progressBar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div class="w-full h-3 rounded-full bg-cream overflow-hidden border border-[#EAE0D0]">
+              <div id="checklist-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
-        <!-- 自行新增項目 -->
-        <div class="paper-card rounded-2xl p-3.5">
-          <div class="flex gap-2">
-            <input id="newItemInput" type="text" placeholder="新增想帶的物品（例如：老花眼鏡）" class="flex-1 min-h-[44px] px-3.5 rounded-xl bg-cream border border-borderwarm text-sm text-coffee focus:outline-none focus:border-sage" />
-            <button onclick="addCustomItem()" class="min-h-[44px] px-4 rounded-xl bg-sage text-white font-bold text-sm shrink-0 active:scale-95 transition">
-              ＋新增
-            </button>
-          </div>
-        </div>
+        <!-- 新增自訂項目 -->
+        <form onsubmit="addCustomItem(event)" class="flex gap-2">
+          <input id="custom-item-input" type="text" placeholder="新增自訂必帶物品（例如：相機）"
+            class="flex-1 rounded-2xl bg-paper border border-[#E2D4C0] px-3.5 py-2.5 text-sm text-coffee placeholder:text-[#A89888] focus:outline-none focus:border-terracotta" />
+          <button type="submit" class="px-4 py-2.5 rounded-2xl bg-terracotta text-white font-bold text-sm shadow-sm active:scale-95 transition whitespace-nowrap">
+            ＋加入
+          </button>
+        </form>
 
-        <!-- 清單容器（由 JS 動態渲染） -->
-        <div id="checklistContainer" class="space-y-3.5"></div>
+        <!-- 清單容器（由 JS 渲染） -->
+        <div id="checklist-container" class="space-y-3"></div>
       </section>
 
     </main>
 
-    <!-- ==================== 底部固定 4 大分頁導覽列 ==================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-card/95 backdrop-blur-md border-t border-borderwarm shadow-[0_-4px_12px_rgba(61,46,34,0.06)] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1">
-      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-terracotta bg-terracotta-pale/70 font-bold">
-        <span class="text-lg leading-none">🗺️</span>
-        <span class="text-[11px]">總覽</span>
-      </button>
-      <button onclick="switchTab('day1')" id="nav-day1" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
-        <span class="text-lg leading-none">🌿</span>
-        <span class="text-[11px]">Day 1</span>
-      </button>
-      <button onclick="switchTab('day2')" id="nav-day2" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
-        <span class="text-lg leading-none">🐟</span>
-        <span class="text-[11px]">Day 2</span>
-      </button>
-      <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
-        <span class="text-lg leading-none">🎒</span>
-        <span class="text-[11px]">必帶清單</span>
-      </button>
+    <!-- ==================== 底部固定導覽列 ==================== -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-paper/95 backdrop-blur-md border-t border-[#EADFD0] shadow-nav px-2 pt-1.5 pb-safe">
+      <div class="grid grid-cols-4 gap-1">
+        <button type="button" id="nav-overview" onclick="switchTab('overview')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 bg-terracotta-pale text-terracotta">
+          <span class="text-xl leading-none">🗺️</span>
+          <span class="text-[11px] font-extrabold mt-1">總覽</span>
+        </button>
+        <button type="button" id="nav-day1" onclick="switchTab('day1')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 text-coffee-light">
+          <span class="text-xl leading-none">🌿</span>
+          <span class="text-[11px] font-bold mt-1">Day 1</span>
+        </button>
+        <button type="button" id="nav-day2" onclick="switchTab('day2')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 text-coffee-light">
+          <span class="text-xl leading-none">🐟</span>
+          <span class="text-[11px] font-bold mt-1">Day 2</span>
+        </button>
+        <button type="button" id="nav-checklist" onclick="switchTab('checklist')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 text-coffee-light">
+          <span class="text-xl leading-none">🎒</span>
+          <span class="text-[11px] font-bold mt-1">必帶清單</span>
+        </button>
+      </div>
     </nav>
 
-    <!-- ==================== 彈窗：存到桌面教學 ==================== -->
-    <div id="installModal" class="fixed inset-0 z-50 bg-coffee/50 backdrop-blur-xs hidden items-center justify-center p-4">
-      <div class="bg-card border-2 border-borderwarm rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-3.5">
+    <!-- ==================== 輕量提示吐司 (Toast) ==================== -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-coffee text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+      提示訊息
+    </div>
+
+    <!-- ==================== 彈窗 1：加到手機桌面教學 ==================== -->
+    <div id="modal-install" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'modal-install')">
+      <div class="w-full max-w-sm rounded-3xl bg-paper border-2 border-[#EADFD0] shadow-xl p-5 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-lg font-bold text-coffee">📱 把旅遊 APP 存到手機桌面</h3>
-          <button onclick="closeModal('installModal')" class="w-8 h-8 rounded-full bg-cream text-coffee-muted font-bold flex items-center justify-center">✕</button>
+          <h3 class="text-base font-black text-coffee">📱 加到手機桌面當 APP 用</h3>
+          <button type="button" onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-cream text-coffee font-bold flex items-center justify-center">✕</button>
         </div>
-        <p class="text-xs text-coffee-muted leading-relaxed">加入主畫面後，點一下圖示就能像真正的 APP 一樣開啟，不用再翻 LINE 群組找網址！</p>
-
-        <div class="space-y-2.5 text-xs text-coffee">
-          <div class="p-3 rounded-xl bg-cream border border-borderwarm">
-            <div class="font-bold text-sage mb-1">🍎 iPhone (Safari 瀏覽器)</div>
-            <ol class="list-decimal list-inside space-y-1 text-coffee-muted">
-              <li>點選畫面下方中間的「分享」圖示（方框向上箭頭）。</li>
-              <li>往下滑找到並點選「加入主畫面」。</li>
-              <li>點右上角「新增」即可完成！</li>
-            </ol>
+        <div class="space-y-3 text-xs text-coffee leading-relaxed">
+          <div class="rounded-2xl bg-cream p-3">
+            <div class="font-black text-terracotta mb-1">🍎 iPhone（Safari 瀏覽器）</div>
+            <p>點擊下方工具列的 <strong>「分享 ⬆️」</strong> 圖示 ➔ 往下滑選擇 <strong>「加入主畫面」</strong> ➔ 按右上角「新增」即可。</p>
           </div>
-          <div class="p-3 rounded-xl bg-cream border border-borderwarm">
-            <div class="font-bold text-terracotta mb-1">🤖 Android (Chrome 瀏覽器)</div>
-            <ol class="list-decimal list-inside space-y-1 text-coffee-muted">
-              <li>點選畫面右上角的「⋮」選單按鈕。</li>
-              <li>點選「加到主畫面」或「安裝應用程式」。</li>
-              <li>按下「新增」即完成！</li>
-            </ol>
+          <div class="rounded-2xl bg-cream p-3">
+            <div class="font-black text-sage mb-1">🤖 Android（Chrome 瀏覽器）</div>
+            <p>點擊右上角 <strong>「三個點 ⋮」</strong> ➔ 選擇 <strong>「加到主畫面」</strong> 或 <strong>「安裝應用程式」</strong> 即可。</p>
           </div>
         </div>
-
-        <button onclick="closeModal('installModal')" class="w-full min-h-[44px] rounded-xl bg-sage text-white font-bold text-sm active:scale-95 transition">
+        <button type="button" onclick="closeInstallModal()" class="w-full min-h-[44px] rounded-2xl bg-terracotta text-white font-bold text-sm active:scale-95 transition">
           我知道了
         </button>
       </div>
     </div>
 
-    <!-- ==================== 彈窗：確認重置勾選 ==================== -->
-    <div id="resetModal" class="fixed inset-0 z-50 bg-coffee/50 backdrop-blur-xs hidden items-center justify-center p-4">
-      <div class="bg-card border-2 border-borderwarm rounded-3xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3.5">
+    <!-- ==================== 彈窗 2：重設清單確認 ==================== -->
+    <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'modal-reset')">
+      <div class="w-full max-w-xs rounded-3xl bg-paper border-2 border-[#EADFD0] shadow-xl p-5 space-y-4 text-center">
         <div class="text-3xl">🔄</div>
-        <h3 class="text-base font-bold text-coffee">確定要重置所有勾選嗎？</h3>
-        <p class="text-xs text-coffee-muted">這會將清單中已打勾的項目恢復成未勾選狀態（自訂新增的項目會保留）。</p>
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button onclick="closeModal('resetModal')" class="min-h-[44px] rounded-xl bg-cream border border-borderwarm text-coffee font-bold text-sm">取消</button>
-          <button onclick="confirmResetChecklist()" class="min-h-[44px] rounded-xl bg-terracotta text-white font-bold text-sm">確定重置</button>
+        <div>
+          <h3 class="text-base font-black text-coffee">要重設所有勾選嗎？</h3>
+          <p class="text-xs text-coffee-light mt-1">這會清除目前的打勾狀態，但會保留原本的預設清單項目。</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeResetModal()" class="min-h-[42px] rounded-xl bg-cream text-coffee font-bold text-sm active:scale-95 transition">取消</button>
+          <button type="button" onclick="confirmResetChecklist()" class="min-h-[42px] rounded-xl bg-terracotta text-white font-bold text-sm active:scale-95 transition">確定重設</button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 輕量 Toast 提示 ==================== -->
-    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-coffee text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
-      提示訊息
-    </div>
-
   </div>
 
-  <!-- ==================== 互動邏輯腳本 ==================== -->
+  <!-- ==================== 應用程式互動腳本 ==================== -->
   <script>
-    // ---------- 1. 分頁切換與跳轉邏輯 ----------
+    // --------------------------------------------------------
+    // 1. 分頁切換與站點跳轉
+    // --------------------------------------------------------
     function switchTab(tabName) {
       const tabs = ['overview', 'day1', 'day2', 'checklist'];
-      tabs.forEach(t => {
-        const pane = document.getElementById(`tab-${t}`);
-        const navBtn = document.getElementById(`nav-${t}`);
+      tabs.forEach((name) => {
+        const pane = document.getElementById('tab-' + name);
+        const navBtn = document.getElementById('nav-' + name);
         if (!pane || !navBtn) return;
-        if (t === tabName) {
-          pane.classList.add('active');
-          navBtn.classList.remove('text-coffee-muted', 'font-medium');
-          navBtn.classList.add('text-terracotta', 'bg-terracotta-pale/70', 'font-bold');
+
+        if (name === tabName) {
+          pane.classList.remove('hidden');
+          navBtn.classList.add('bg-terracotta-pale', 'text-terracotta');
+          navBtn.classList.remove('text-coffee-light');
+          const label = navBtn.querySelector('span:last-child');
+          if (label) {
+            label.classList.add('font-extrabold');
+            label.classList.remove('font-bold');
+          }
         } else {
-          pane.classList.remove('active');
-          navBtn.classList.remove('text-terracotta', 'bg-terracotta-pale/70', 'font-bold');
-          navBtn.classList.add('text-coffee-muted', 'font-medium');
+          pane.classList.add('hidden');
+          navBtn.classList.remove('bg-terracotta-pale', 'text-terracotta');
+          navBtn.classList.add('text-coffee-light');
+          const label = navBtn.querySelector('span:last-child');
+          if (label) {
+            label.classList.remove('font-extrabold');
+            label.classList.add('font-bold');
+          }
         }
       });
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 從總覽點擊站點，切換到對應天數並捲動高亮該卡片
     function jumpToStop(dayTab, stopId) {
       switchTab(dayTab);
       setTimeout(() => {
-        const el = document.getElementById(stopId);
-        if (el) {
-          const yOffset = -72; // 預留頂部工具列高度
-          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-          el.classList.remove('highlight-card');
-          void el.offsetWidth; // 觸發重繪以重播動畫
-          el.classList.add('highlight-card');
-        }
+        const target = document.getElementById(stopId);
+        if (!target) return;
+        const headerOffset = 78;
+        const elementPosition = target.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: Math.max(0, elementPosition - headerOffset),
+          behavior: 'smooth'
+        });
+        target.classList.remove('card-highlight');
+        void target.offsetWidth; // 觸發重繪以重播動畫
+        target.classList.add('card-highlight');
       }, 80);
     }
 
-    // ---------- 2. 長輩友善大字體切換 ----------
-    const fontLevels = [
-      { size: '16px', label: '標準' },
-      { size: '18.5px', label: '大字' },
-      { size: '21px', label: '超大' }
-    ];
-    let currentFontIndex = 0;
-
-    function applyFontSize(index) {
-      currentFontIndex = index % fontLevels.length;
-      const level = fontLevels[currentFontIndex];
-      document.documentElement.style.fontSize = level.size;
-      const labelEl = document.getElementById('fontSizeLabel');
-      if (labelEl) labelEl.textContent = level.label;
-      try {
-        localStorage.setItem('yilan2027_fontIndex', String(currentFontIndex));
-      } catch (e) {
-        // 忽略無痕模式或儲存空間受限錯誤
+    // --------------------------------------------------------
+    // 2. 蒜味肉羹備案展開／收合
+    // --------------------------------------------------------
+    function toggleBackupStores() {
+      const list = document.getElementById('backup-stores-list');
+      const arrow = document.getElementById('backup-arrow');
+      if (!list || !arrow) return;
+      const isHidden = list.classList.contains('hidden');
+      if (isHidden) {
+        list.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        list.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
       }
     }
 
+    // --------------------------------------------------------
+    // 3. 長輩友善大字體切換（標準 -> 大字 -> 超大）
+    // --------------------------------------------------------
+    const FONT_MODES = [
+      { cls: '', label: '標準' },
+      { cls: 'font-lg', label: '大字' },
+      { cls: 'font-xl', label: '超大' }
+    ];
+    let currentFontIndex = 0;
+
+    function applyFontMode(index) {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.remove('font-lg', 'font-xl');
+      const mode = FONT_MODES[index] || FONT_MODES[0];
+      if (mode.cls) htmlEl.classList.add(mode.cls);
+      const labelEl = document.getElementById('font-size-label');
+      if (labelEl) labelEl.textContent = mode.label;
+      try {
+        localStorage.setItem('yilan2027_font_idx', String(index));
+      } catch (e) {}
+    }
+
     function cycleFontSize() {
-      applyFontSize((currentFontIndex + 1) % fontLevels.length);
-      showToast(`已切換為「${fontLevels[currentFontIndex].label}」字體`);
+      currentFontIndex = (currentFontIndex + 1) % FONT_MODES.length;
+      applyFontMode(currentFontIndex);
+      showToast('字體已切換為：' + FONT_MODES[currentFontIndex].label);
     }
 
-    // ---------- 3. 手風琴展開/收合（蒜味肉羹多店備案） ----------
-    function toggleAccordion(listId, arrowId) {
-      const list = document.getElementById(listId);
-      const arrow = document.getElementById(arrowId);
-      if (!list || !arrow) return;
-      const isHidden = list.classList.toggle('hidden');
-      arrow.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
-    }
-
-    // ---------- 4. 彈窗與 Toast 提示 ----------
-    function openModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
+    // --------------------------------------------------------
+    // 4. 彈窗與提示訊息控制（不使用 alert / confirm）
+    // --------------------------------------------------------
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1247,202 +1126,250 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2200);
+      }, 2000);
     }
 
-    // 點擊彈窗背景自動關閉
-    ['installModal', 'resetModal'].forEach(id => {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal(id);
-        });
+    function openInstallModal() {
+      const m = document.getElementById('modal-install');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeInstallModal() {
+      const m = document.getElementById('modal-install');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('modal-reset');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('modal-reset');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        if (modalId === 'modal-install') closeInstallModal();
+        if (modalId === 'modal-reset') closeResetModal();
       }
-    });
+    }
 
-    // ---------- 5. 行前必帶清單（支援記憶勾選與自訂新增） ----------
-    const STORAGE_KEY = 'yilan2027_checklist_v2';
-
-    const defaultChecklist = [
-      { id: 'c1', cat: '👴 長輩與無障礙必備', text: '阿嬤折疊輪椅、坐墊與毛毯', checked: false },
-      { id: 'c2', cat: '👴 長輩與無障礙必備', text: '長輩每日慢性病藥物與健保卡', checked: false },
-      { id: 'c3', cat: '👴 長輩與無障礙必備', text: '防滑好穿鞋、暖暖包與保溫杯', checked: false },
-      { id: 'c4', cat: '♨️ 泡湯與換洗衣物', text: '泳衣、泳帽（飯店湯池泡湯用）', checked: false },
-      { id: 'c5', cat: '♨️ 泡湯與換洗衣物', text: '保暖防風外套、圍巾、毛帽（宜蘭冬季多雨偏涼）', checked: false },
-      { id: 'c6', cat: '♨️ 泡湯與換洗衣物', text: '2天1夜換洗衣物與小孩備用衣褲', checked: false },
-      { id: 'c7', cat: '🚗 自駕與伴手禮採買', text: '保冷袋（買奕順軒奶凍捲、冷凍鯖魚必備）', checked: false },
-      { id: 'c8', cat: '🚗 自駕與伴手禮採買', text: '雨傘、輕便雨衣（宜蘭元旦防陣雨）', checked: false },
-      { id: 'c9', cat: '🚗 自駕與伴手禮採買', text: '手機充電線、行動電源、車充與少量現金', checked: false }
+    // --------------------------------------------------------
+    // 5. 行前必帶清單（支援 localStorage 自動記憶）
+    // --------------------------------------------------------
+    const STORAGE_KEY_ITEMS = 'yilan2027_checklist_items_v2';
+    const DEFAULT_CHECKLIST = [
+      {
+        category: '👴👵 長輩與輪椅照護',
+        items: [
+          { id: 'c1', text: '輪椅、坐墊與雨罩（確認煞車與胎壓）', checked: false },
+          { id: 'c2', text: '長輩日常藥物、保健品與健保卡', checked: false },
+          { id: 'c3', text: '保暖披肩／車用小毛毯、暖暖包', checked: false },
+          { id: 'c4', text: '好走防滑鞋與輕便拐杖', checked: false }
+        ]
+      },
+      {
+        category: '♨️ 泡湯與換洗衣物',
+        items: [
+          { id: 'c5', text: '泡湯泳衣、泳帽（飯店湯池使用）', checked: false },
+          { id: 'c6', text: '2天1夜換洗衣物與防風保暖外套', checked: false },
+          { id: 'c7', text: '小朋友備用衣褲與濕紙巾', checked: false },
+          { id: 'c8', text: '折疊傘／輕便雨衣（宜蘭冬季易飄雨）', checked: false }
+        ]
+      },
+      {
+        category: '🚗 自駕與伴手禮採買',
+        items: [
+          { id: 'c9', text: '保冷袋與保冰劑（裝奶凍捲＆冷凍鯖魚）', checked: false },
+          { id: 'c10', text: '手機車充、行動電源與充電線', checked: false },
+          { id: 'c11', text: '車上小零食、溫熱開水與暈車藥', checked: false },
+          { id: 'c12', text: '身分證件（飯店入住登記）與少量現金', checked: false }
+        ]
+      }
     ];
 
-    let checklistItems = [];
+    let checklistData = [];
 
     function loadChecklist() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY_ITEMS);
         if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            checklistItems = parsed;
-            return;
-          }
+          checklistData = JSON.parse(saved);
+          return;
         }
-      } catch (e) {
-        // 讀取失敗時使用預設清單
-      }
-      checklistItems = defaultChecklist.map(item => ({ ...item }));
+      } catch (e) {}
+      checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
     }
 
     function saveChecklist() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistItems));
-      } catch (e) {
-        // 忽略儲存錯誤
-      }
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(checklistData));
+      } catch (e) {}
     }
 
     function renderChecklist() {
-      const container = document.getElementById('checklistContainer');
+      const container = document.getElementById('checklist-container');
       if (!container) return;
-
-      // 依分類群組化
-      const groups = {};
-      checklistItems.forEach(item => {
-        const cat = item.cat || '📝 自訂新增項目';
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(item);
-      });
-
       container.innerHTML = '';
 
-      Object.keys(groups).forEach(cat => {
+      let total = 0;
+      let done = 0;
+
+      checklistData.forEach((group, gIdx) => {
         const card = document.createElement('div');
-        card.className = 'paper-card rounded-2xl p-3.5 space-y-2';
+        card.className = 'rounded-3xl bg-paper border border-[#EADFD0] shadow-card p-4 space-y-2.5';
 
-        const title = document.createElement('h3');
-        title.className = 'text-sm font-bold text-coffee pb-1 border-b border-borderwarm/70';
-        title.textContent = cat;
-        card.appendChild(title);
+        const heading = document.createElement('h3');
+        heading.className = 'text-sm font-black text-coffee pb-1 border-b border-cream';
+        heading.textContent = group.category;
+        card.appendChild(heading);
 
-        groups[cat].forEach(item => {
-          const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 py-1';
+        const listEl = document.createElement('div');
+        listEl.className = 'space-y-2';
 
-          const label = document.createElement('label');
-          label.className = 'flex items-center gap-3 flex-1 cursor-pointer min-h-[38px]';
+        group.items.forEach((item, iIdx) => {
+          total++;
+          if (item.checked) done++;
+
+          const row = document.createElement('label');
+          row.className = 'check-item flex items-start gap-3 p-2 rounded-2xl hover:bg-cream/80 cursor-pointer select-none transition';
 
           const checkbox = document.createElement('input');
           checkbox.type = 'checkbox';
           checkbox.checked = !!item.checked;
-          checkbox.className = 'w-5 h-5 accent-[#4A7C59] rounded cursor-pointer shrink-0';
-          checkbox.addEventListener('change', () => toggleCheck(item.id));
+          checkbox.className = 'sr-only';
+          checkbox.addEventListener('change', () => {
+            checklistData[gIdx].items[iIdx].checked = checkbox.checked;
+            saveChecklist();
+            updateChecklistProgress();
+          });
 
-          const span = document.createElement('span');
-          span.className = item.checked
-            ? 'text-sm text-coffee-muted line-through transition'
-            : 'text-sm text-coffee font-medium transition';
-          span.textContent = item.text;
+          const box = document.createElement('span');
+          box.className = 'check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border-2 border-[#CBBBA6] bg-white flex items-center justify-center transition';
+          box.innerHTML = '<svg class="w-3.5 h-3.5 text-white opacity-0 scale-75 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
-          label.appendChild(checkbox);
-          label.appendChild(span);
-          row.appendChild(label);
+          const textSpan = document.createElement('span');
+          textSpan.className = 'check-label flex-1 text-sm text-coffee leading-snug';
+          textSpan.textContent = item.text;
 
-          // 自訂項目可刪除
+          row.appendChild(checkbox);
+          row.appendChild(box);
+          row.appendChild(textSpan);
+
+          // 若是自訂項目，提供刪除按鈕
           if (item.custom) {
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
-            delBtn.className = 'w-8 h-8 rounded-lg text-coffee-muted hover:text-terracotta hover:bg-terracotta-pale/60 flex items-center justify-center text-xs shrink-0 transition';
+            delBtn.className = 'text-xs text-[#B5A392] hover:text-terracotta px-1.5 py-0.5 rounded-lg';
             delBtn.textContent = '✕';
-            delBtn.title = '刪除此項目';
-            delBtn.addEventListener('click', () => deleteCustomItem(item.id));
+            delBtn.setAttribute('aria-label', '刪除項目');
+            delBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              checklistData[gIdx].items.splice(iIdx, 1);
+              saveChecklist();
+              renderChecklist();
+            });
             row.appendChild(delBtn);
           }
 
-          card.appendChild(row);
+          listEl.appendChild(row);
         });
 
+        card.appendChild(listEl);
         container.appendChild(card);
       });
 
-      updateProgress();
+      updateChecklistProgress(done, total);
     }
 
-    function updateProgress() {
-      const total = checklistItems.length;
-      const done = checklistItems.filter(i => i.checked).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-      const textEl = document.getElementById('progressText');
-      const barEl = document.getElementById('progressBar');
-      if (textEl) textEl.textContent = `${done} / ${total} (${pct}%)`;
-      if (barEl) barEl.style.width = `${pct}%`;
+    function updateChecklistProgress(doneArg, totalArg) {
+      let total = totalArg;
+      let done = doneArg;
+      if (typeof total !== 'number') {
+        total = 0;
+        done = 0;
+        checklistData.forEach((g) => {
+          g.items.forEach((it) => {
+            total++;
+            if (it.checked) done++;
+          });
+        });
+      }
+      const textEl = document.getElementById('checklist-progress-text');
+      const barEl = document.getElementById('checklist-progress-bar');
+      if (textEl) textEl.textContent = done + ' / ' + total + ' 已備妥';
+      if (barEl) {
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        barEl.style.width = pct + '%';
+      }
     }
 
-    function toggleCheck(id) {
-      const target = checklistItems.find(i => i.id === id);
-      if (!target) return;
-      target.checked = !target.checked;
-      saveChecklist();
-      renderChecklist();
-    }
-
-    function addCustomItem() {
-      const input = document.getElementById('newItemInput');
+    function addCustomItem(event) {
+      event.preventDefault();
+      const input = document.getElementById('custom-item-input');
       if (!input) return;
-      const text = input.value.trim();
-      if (!text) {
-        showToast('請先輸入物品名稱喔！');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('請先輸入物品名稱');
         return;
       }
-      checklistItems.push({
+
+      let customGroup = checklistData.find((g) => g.category === '✨ 自行補充項目');
+      if (!customGroup) {
+        customGroup = { category: '✨ 自行補充項目', items: [] };
+        checklistData.unshift(customGroup);
+      }
+      customGroup.items.unshift({
         id: 'custom_' + Date.now(),
-        cat: '📝 自訂新增項目',
-        text,
+        text: val,
         checked: false,
         custom: true
       });
       input.value = '';
       saveChecklist();
       renderChecklist();
-      showToast('已加入必帶清單！');
-    }
-
-    function deleteCustomItem(id) {
-      checklistItems = checklistItems.filter(i => i.id !== id);
-      saveChecklist();
-      renderChecklist();
-      showToast('已刪除自訂項目');
+      showToast('已加入必帶清單');
     }
 
     function confirmResetChecklist() {
-      checklistItems.forEach(item => { item.checked = false; });
+      checklistData.forEach((g) => {
+        g.items.forEach((it) => {
+          it.checked = false;
+        });
+      });
       saveChecklist();
       renderChecklist();
-      closeModal('resetModal');
-      showToast('已重置所有勾選狀態');
+      closeResetModal();
+      showToast('已重設所有勾選項目');
     }
 
-    // ---------- 6. 初始化 ----------
+    // --------------------------------------------------------
+    // 6. 頁面載入初始化
+    // --------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       try {
-        const savedFont = localStorage.getItem('yilan2027_fontIndex');
+        const savedFont = localStorage.getItem('yilan2027_font_idx');
         if (savedFont !== null) {
-          applyFontSize(parseInt(savedFont, 10) || 0);
+          const parsed = parseInt(savedFont, 10);
+          if (!isNaN(parsed) && parsed >= 0 && parsed < FONT_MODES.length) {
+            currentFontIndex = parsed;
+          }
         }
-      } catch (e) {
-        // 忽略錯誤
-      }
-
+      } catch (e) {}
+      applyFontMode(currentFontIndex);
       loadChecklist();
       renderChecklist();
-
-      // 支援在輸入框按 Enter 快速新增項目
-      const input = document.getElementById('newItemInput');
-      if (input) {
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') addCustomItem();
-        });
-      }
     });
   </script>
 </body>
