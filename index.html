@@ -140,7 +140,7 @@
   <div class="w-full max-w-[480px] min-h-screen bg-cream shadow-2xl relative flex flex-col overflow-x-hidden">
 
     <!-- ==================== 頂部固定工具列 ==================== -->
-    <header class="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-borderwarm px-3 py-2.5 flex items-center justify-between gap-2">
+    <header class="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-borderwarm shadow-sm px-3 py-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
           宜
@@ -166,7 +166,7 @@
       </div>
     </header>
 
-    <!-- ==================== 主內容捲動區 ==================== -->
+    <!-- ==================== 主內容捲動區（底部預留導覽列空間） ==================== -->
     <main class="flex-1 pb-24 px-3.5 pt-3">
 
       <!-- =========================================================
@@ -174,21 +174,22 @@
       ========================================================== -->
       <section id="tab-overview" class="tab-pane active space-y-4">
 
-        <!-- 溫馨手繪海報風主視覺 Banner -->
-        <div class="relative rounded-3xl overflow-hidden border-2 border-borderwarm bg-gradient-to-b from-[#FFFDF7] via-[#FBF5E4] to-[#E6F0E4] p-4 pb-5 shadow-md">
-          <!-- 背景手繪山脈、燈籠與星芒 SVG -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice">
-            <!-- 遠山 -->
-            <path d="M-10 190 Q60 120 130 165 T280 150 T410 175 L410 230 L-10 230 Z" fill="#C9DEC6" opacity="0.7" />
-            <!-- 近山 -->
-            <path d="M-10 205 Q90 155 180 185 T350 165 T420 195 L420 230 L-10 230 Z" fill="#8AB17D" opacity="0.45" />
-            <!-- 左側雲朵 -->
-            <path d="M22 42 Q28 32 38 36 Q46 28 56 36 Q64 36 62 44 Z" fill="#FFFFFF" stroke="#B8CECF" stroke-width="1.2" />
+        <!-- 溫暖手繪海報風主視覺卡 -->
+        <div class="paper-card rounded-3xl p-4 relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FDF6E4] to-[#EDF4EE]">
+          <!-- 背景手繪山巒、雲朵與喜氣紅燈籠 SVG -->
+          <svg viewBox="0 0 400 180" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-85" preserveAspectRatio="xMidYMid slice">
+            <!-- 遠方宜蘭山嵐 -->
+            <path d="M0 148 Q75 95 160 135 T320 120 T400 140 L400 180 L0 180 Z" fill="#C7DEC9" opacity="0.65" />
+            <path d="M0 160 Q110 115 220 148 T400 132 L400 180 L0 180 Z" fill="#A9CBAE" opacity="0.7" />
+            <!-- 可愛白雲 -->
+            <g fill="#FFFFFF" opacity="0.85">
+              <path d="M22 36 Q28 26 38 30 Q46 22 56 30 Q64 30 64 38 L22 38 Z" />
+              <path d="M318 112 Q325 103 335 106 Q344 98 354 106 Q362 106 362 114 L318 114 Z" />
+            </g>
             <!-- 右上喜氣紅燈籠 1 -->
-            <g transform="translate(335, 10)">
+            <g transform="translate(332, 6)">
               <line x1="12" y1="0" x2="12" y2="8" stroke="#3D2E22" stroke-width="1.5" />
               <ellipse cx="12" cy="18" rx="10" ry="11" fill="#E35D44" stroke="#3D2E22" stroke-width="1.5" />
-              <ellipse cx="12" cy="18" rx="5" ry="11" fill="none" stroke="#F5D58E" stroke-width="1" />
               <rect x="8" y="6" width="8" height="3" rx="1" fill="#F5D58E" stroke="#3D2E22" stroke-width="1" />
               <rect x="8" y="28" width="8" height="3" rx="1" fill="#F5D58E" stroke="#3D2E22" stroke-width="1" />
               <line x1="12" y1="31" x2="12" y2="39" stroke="#E35D44" stroke-width="2" />
@@ -208,8 +209,8 @@
 
           <!-- 復古捲軸緞帶標題 -->
           <div class="relative z-10 flex flex-col items-center text-center pt-1">
-            <div class="relative inline-block bg-gradient-to-b from-[#FAE6B1] to-[#F2CD7B] border-2 border-coffee rounded-2xl px-5 py-2 shadow-sm">
-              <span class="text-xl font-black tracking-wide text-coffee">2027 元旦宜蘭親子遊</span>
+            <div class="relative inline-block bg-gradient-to-b from-[#FAE6B1] to-[#F2CD7B] border-2 border-coffee rounded-2xl px-4 py-2 shadow-sm">
+              <span class="text-lg sm:text-xl font-black tracking-wide text-coffee whitespace-nowrap">2027 元旦宜蘭親子遊</span>
             </div>
             <div class="mt-2 inline-block bg-[#FFF8E7] border-2 border-coffee rounded-full px-4 py-0.5 text-sm font-bold text-terracotta shadow-sm">
               1/1 (五) － 1/2 (六)
@@ -1075,21 +1076,21 @@
 
     </main>
 
-    <!-- ==================== 底部固定 4 大導覽列 ==================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-card/95 backdrop-blur-md border-t border-borderwarm px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_-4px_12px_rgba(61,46,34,0.06)]">
-      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-terracotta bg-terracotta-pale/70 font-bold">
+    <!-- ==================== 底部固定 4 大分頁導覽列 ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-card/95 backdrop-blur-md border-t border-borderwarm shadow-[0_-4px_12px_rgba(61,46,34,0.06)] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4 gap-1">
+      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-terracotta bg-terracotta-pale/70 font-bold">
         <span class="text-lg leading-none">🗺️</span>
         <span class="text-[11px]">總覽</span>
       </button>
-      <button onclick="switchTab('day1')" id="nav-day1" class="nav-btn min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
+      <button onclick="switchTab('day1')" id="nav-day1" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
         <span class="text-lg leading-none">🌿</span>
         <span class="text-[11px]">Day 1</span>
       </button>
-      <button onclick="switchTab('day2')" id="nav-day2" class="nav-btn min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
+      <button onclick="switchTab('day2')" id="nav-day2" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
         <span class="text-lg leading-none">🐟</span>
         <span class="text-[11px]">Day 2</span>
       </button>
-      <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
+      <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-coffee-muted font-medium">
         <span class="text-lg leading-none">🎒</span>
         <span class="text-[11px]">必帶清單</span>
       </button>
@@ -1143,7 +1144,7 @@
     </div>
 
     <!-- ==================== 輕量 Toast 提示 ==================== -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-coffee text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-coffee text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
       提示訊息
     </div>
 
@@ -1177,34 +1178,21 @@
       setTimeout(() => {
         const el = document.getElementById(stopId);
         if (el) {
-          const yOffset = -76; // 預留頂部工具列高度
+          const yOffset = -72; // 預留頂部工具列高度
           const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
           window.scrollTo({ top: y, behavior: 'smooth' });
           el.classList.remove('highlight-card');
-          void el.offsetWidth; // 觸發重繪
+          void el.offsetWidth; // 觸發重繪以重播動畫
           el.classList.add('highlight-card');
         }
       }, 80);
     }
 
-    // ---------- 2. 蒜味肉羹備案折疊 ----------
-    function toggleAccordion(contentId, arrowId) {
-      const content = document.getElementById(contentId);
-      const arrow = document.getElementById(arrowId);
-      if (content.style.display === 'none') {
-        content.style.display = 'block';
-        arrow.style.transform = 'rotate(0deg)';
-      } else {
-        content.style.display = 'none';
-        arrow.style.transform = 'rotate(-90deg)';
-      }
-    }
-
-    // ---------- 3. 長輩友善：字體大小切換（localStorage 記憶） ----------
+    // ---------- 2. 長輩友善大字體切換 ----------
     const fontLevels = [
-      { label: '標準', size: '16px' },
-      { label: '大字', size: '18.5px' },
-      { label: '超大', size: '21px' }
+      { size: '16px', label: '標準' },
+      { size: '18.5px', label: '大字' },
+      { size: '21px', label: '超大' }
     ];
     let currentFontIndex = 0;
 
@@ -1212,131 +1200,206 @@
       currentFontIndex = index % fontLevels.length;
       const level = fontLevels[currentFontIndex];
       document.documentElement.style.fontSize = level.size;
-      document.getElementById('fontSizeLabel').textContent = level.label;
+      const labelEl = document.getElementById('fontSizeLabel');
+      if (labelEl) labelEl.textContent = level.label;
       try {
-        localStorage.setItem('yilan2027_fontIndex', currentFontIndex);
-      } catch (e) {}
+        localStorage.setItem('yilan2027_fontIndex', String(currentFontIndex));
+      } catch (e) {
+        // 忽略無痕模式或儲存空間受限錯誤
+      }
     }
 
     function cycleFontSize() {
-      applyFontSize(currentFontIndex + 1);
-      showToast(`字體已切換為「${fontLevels[currentFontIndex].label}」`);
+      applyFontSize((currentFontIndex + 1) % fontLevels.length);
+      showToast(`已切換為「${fontLevels[currentFontIndex].label}」字體`);
     }
 
-    // ---------- 4. 必帶清單邏輯（localStorage 記憶） ----------
-    const STORAGE_KEY = 'yilan2027_checklist_v2';
-    const defaultChecklist = [
-      {
-        category: '👵 長輩與輪椅照護',
-        items: [
-          { id: 'c1', text: '折疊輪椅與檢查胎壓 / 煞車', checked: false },
-          { id: 'c2', text: '保暖披肩或小毛毯', checked: false },
-          { id: 'c3', text: '長輩日常常備藥品', checked: false },
-          { id: 'c4', text: '健保卡與身分證', checked: false },
-          { id: 'c5', text: '保溫杯（裝溫熱水）', checked: false }
-        ]
-      },
-      {
-        category: '♨️ 泡湯與冬日衣物',
-        items: [
-          { id: 'c6', text: '泳衣與泳帽（泡湯備用）', checked: false },
-          { id: 'c7', text: '防風保暖外套（宜蘭冬季偏濕冷）', checked: false },
-          { id: 'c8', text: '換洗衣物與防滑好走鞋', checked: false },
-          { id: 'c9', text: '輕便折疊傘或雨具', checked: false }
-        ]
-      },
-      {
-        category: '🛍️ 採買與車上必備',
-        items: [
-          { id: 'c14', text: '保冷袋（裝奕順軒奶凍捲與冷凍鯖魚）', checked: false },
-          { id: 'c10', text: '小朋友點心與水壺', checked: false },
-          { id: 'c11', text: '行動電源與車用充電線', checked: false },
-          { id: 'c12', text: '暈車藥與濕紙巾 / 衛生紙', checked: false },
-          { id: 'c13', text: '拔蔥換穿襪子或備用鞋', checked: false }
-        ]
+    // ---------- 3. 手風琴展開/收合（蒜味肉羹多店備案） ----------
+    function toggleAccordion(listId, arrowId) {
+      const list = document.getElementById(listId);
+      const arrow = document.getElementById(arrowId);
+      if (!list || !arrow) return;
+      const isHidden = list.classList.toggle('hidden');
+      arrow.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+    }
+
+    // ---------- 4. 彈窗與 Toast 提示 ----------
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // 點擊彈窗背景自動關閉
+    ['installModal', 'resetModal'].forEach(id => {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(id);
+        });
       }
+    });
+
+    // ---------- 5. 行前必帶清單（支援記憶勾選與自訂新增） ----------
+    const STORAGE_KEY = 'yilan2027_checklist_v2';
+
+    const defaultChecklist = [
+      { id: 'c1', cat: '👴 長輩與無障礙必備', text: '阿嬤折疊輪椅、坐墊與毛毯', checked: false },
+      { id: 'c2', cat: '👴 長輩與無障礙必備', text: '長輩每日慢性病藥物與健保卡', checked: false },
+      { id: 'c3', cat: '👴 長輩與無障礙必備', text: '防滑好穿鞋、暖暖包與保溫杯', checked: false },
+      { id: 'c4', cat: '♨️ 泡湯與換洗衣物', text: '泳衣、泳帽（飯店湯池泡湯用）', checked: false },
+      { id: 'c5', cat: '♨️ 泡湯與換洗衣物', text: '保暖防風外套、圍巾、毛帽（宜蘭冬季多雨偏涼）', checked: false },
+      { id: 'c6', cat: '♨️ 泡湯與換洗衣物', text: '2天1夜換洗衣物與小孩備用衣褲', checked: false },
+      { id: 'c7', cat: '🚗 自駕與伴手禮採買', text: '保冷袋（買奕順軒奶凍捲、冷凍鯖魚必備）', checked: false },
+      { id: 'c8', cat: '🚗 自駕與伴手禮採買', text: '雨傘、輕便雨衣（宜蘭元旦防陣雨）', checked: false },
+      { id: 'c9', cat: '🚗 自駕與伴手禮採買', text: '手機充電線、行動電源、車充與少量現金', checked: false }
     ];
 
-    let checklistData = [];
+    let checklistItems = [];
 
     function loadChecklist() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          checklistData = JSON.parse(saved);
-        } else {
-          checklistData = JSON.parse(JSON.stringify(defaultChecklist));
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            checklistItems = parsed;
+            return;
+          }
         }
       } catch (e) {
-        checklistData = JSON.parse(JSON.stringify(defaultChecklist));
+        // 讀取失敗時使用預設清單
       }
-      renderChecklist();
+      checklistItems = defaultChecklist.map(item => ({ ...item }));
     }
 
     function saveChecklist() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistData));
-      } catch (e) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistItems));
+      } catch (e) {
+        // 忽略儲存錯誤
+      }
     }
 
     function renderChecklist() {
       const container = document.getElementById('checklistContainer');
+      if (!container) return;
+
+      // 依分類群組化
+      const groups = {};
+      checklistItems.forEach(item => {
+        const cat = item.cat || '📝 自訂新增項目';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(item);
+      });
+
       container.innerHTML = '';
 
-      let total = 0;
-      let done = 0;
-
-      checklistData.forEach((group, gIdx) => {
+      Object.keys(groups).forEach(cat => {
         const card = document.createElement('div');
-        card.className = 'paper-card rounded-2xl p-4';
+        card.className = 'paper-card rounded-2xl p-3.5 space-y-2';
 
-        let itemsHtml = '';
-        group.items.forEach((item, iIdx) => {
-          total++;
-          if (item.checked) done++;
-          itemsHtml += `
-            <label class="flex items-center gap-3 py-2.5 border-b border-borderwarm/50 last:border-b-0 cursor-pointer select-none min-h-[44px]">
-              <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleCheck(${gIdx}, ${iIdx})" class="w-5 h-5 accent-[#5E8C6A] rounded cursor-pointer shrink-0" />
-              <span class="flex-1 text-sm ${item.checked ? 'line-through text-coffee-muted/70' : 'text-coffee font-medium'}">${escapeHtml(item.text)}</span>
-              ${item.custom ? `<button type="button" onclick="deleteCustomItem(${gIdx}, ${iIdx})" class="text-xs text-terracotta px-2 py-1 rounded-lg bg-terracotta-pale">刪除</button>` : ''}
-            </label>
-          `;
+        const title = document.createElement('h3');
+        title.className = 'text-sm font-bold text-coffee pb-1 border-b border-borderwarm/70';
+        title.textContent = cat;
+        card.appendChild(title);
+
+        groups[cat].forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 py-1';
+
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-3 flex-1 cursor-pointer min-h-[38px]';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = !!item.checked;
+          checkbox.className = 'w-5 h-5 accent-[#4A7C59] rounded cursor-pointer shrink-0';
+          checkbox.addEventListener('change', () => toggleCheck(item.id));
+
+          const span = document.createElement('span');
+          span.className = item.checked
+            ? 'text-sm text-coffee-muted line-through transition'
+            : 'text-sm text-coffee font-medium transition';
+          span.textContent = item.text;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          row.appendChild(label);
+
+          // 自訂項目可刪除
+          if (item.custom) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'w-8 h-8 rounded-lg text-coffee-muted hover:text-terracotta hover:bg-terracotta-pale/60 flex items-center justify-center text-xs shrink-0 transition';
+            delBtn.textContent = '✕';
+            delBtn.title = '刪除此項目';
+            delBtn.addEventListener('click', () => deleteCustomItem(item.id));
+            row.appendChild(delBtn);
+          }
+
+          card.appendChild(row);
         });
 
-        card.innerHTML = `
-          <h3 class="font-bold text-sm text-sage mb-1.5">${group.category}</h3>
-          <div>${itemsHtml}</div>
-        `;
         container.appendChild(card);
       });
 
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      document.getElementById('progressText').textContent = `${done} / ${total} (${pct}%)`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
+      updateProgress();
     }
 
-    function toggleCheck(gIdx, iIdx) {
-      checklistData[gIdx].items[iIdx].checked = !checklistData[gIdx].items[iIdx].checked;
+    function updateProgress() {
+      const total = checklistItems.length;
+      const done = checklistItems.filter(i => i.checked).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      const textEl = document.getElementById('progressText');
+      const barEl = document.getElementById('progressBar');
+      if (textEl) textEl.textContent = `${done} / ${total} (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function toggleCheck(id) {
+      const target = checklistItems.find(i => i.id === id);
+      if (!target) return;
+      target.checked = !target.checked;
       saveChecklist();
       renderChecklist();
     }
 
     function addCustomItem() {
       const input = document.getElementById('newItemInput');
-      const val = input.value.trim();
-      if (!val) {
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
         showToast('請先輸入物品名稱喔！');
         return;
       }
-      // 尋找或建立自訂分類
-      let customGroup = checklistData.find(g => g.category === '✨ 自行新增項目');
-      if (!customGroup) {
-        customGroup = { category: '✨ 自行新增項目', items: [] };
-        checklistData.unshift(customGroup);
-      }
-      customGroup.items.push({
+      checklistItems.push({
         id: 'custom_' + Date.now(),
-        text: val,
+        cat: '📝 自訂新增項目',
+        text,
         checked: false,
         custom: true
       });
@@ -1346,67 +1409,42 @@
       showToast('已加入必帶清單！');
     }
 
-    function deleteCustomItem(gIdx, iIdx) {
-      checklistData[gIdx].items.splice(iIdx, 1);
-      if (checklistData[gIdx].items.length === 0 && checklistData[gIdx].category === '✨ 自行新增項目') {
-        checklistData.splice(gIdx, 1);
-      }
+    function deleteCustomItem(id) {
+      checklistItems = checklistItems.filter(i => i.id !== id);
       saveChecklist();
       renderChecklist();
+      showToast('已刪除自訂項目');
     }
 
     function confirmResetChecklist() {
-      checklistData.forEach(group => {
-        group.items.forEach(item => { item.checked = false; });
-      });
+      checklistItems.forEach(item => { item.checked = false; });
       saveChecklist();
       renderChecklist();
       closeModal('resetModal');
       showToast('已重置所有勾選狀態');
     }
 
-    // ---------- 5. Modal 與 Toast 輔助工具 ----------
-    function openModal(id) {
-      const modal = document.getElementById(id);
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.style.opacity = '1';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.style.opacity = '0';
-      }, 2000);
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
     // ---------- 6. 初始化 ----------
     window.addEventListener('DOMContentLoaded', () => {
       try {
         const savedFont = localStorage.getItem('yilan2027_fontIndex');
-        if (savedFont !== null) applyFontSize(parseInt(savedFont, 10));
-      } catch (e) {}
-      loadChecklist();
+        if (savedFont !== null) {
+          applyFontSize(parseInt(savedFont, 10) || 0);
+        }
+      } catch (e) {
+        // 忽略錯誤
+      }
 
-      // 支援 Enter 鍵直接新增清單項目
-      document.getElementById('newItemInput').addEventListener('keypress', e => {
-        if (e.key === 'Enter') addCustomItem();
-      });
+      loadChecklist();
+      renderChecklist();
+
+      // 支援在輸入框按 Enter 快速新增項目
+      const input = document.getElementById('newItemInput');
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') addCustomItem();
+        });
+      }
     });
   </script>
 </body>
